@@ -1,0 +1,1338 @@
+{
+ "summary": {
+  "model_id": "claude-haiku-5-5",
+  "missing": [],
+  "n": 20,
+  "totals": {
+   "kcal": {
+    "MAPE": 0.4489967156887651,
+    "median_APE": 0.35371016763379803,
+    "within_20pct": 0.25,
+    "within_30pct": 0.4,
+    "mean_signed": 0.2429566046345572,
+    "over_count": 12,
+    "MAE": 160.6572052
+   },
+   "grams": {
+    "MAPE": 0.5896548788801749,
+    "median_APE": 0.5060123179196403,
+    "within_20pct": 0.25,
+    "within_30pct": 0.3,
+    "mean_signed": 0.4437286730529314,
+    "over_count": 13
+   },
+   "protein": {
+    "MAPE": 0.5212173104947826,
+    "median_APE": 0.44097938676873116,
+    "within_20pct": 0.3,
+    "within_30pct": 0.4,
+    "mean_signed": 0.29461999700669134,
+    "over_count": 13
+   },
+   "carbs": {
+    "MAPE": 0.8310614647102207,
+    "median_APE": 0.5096273643516814,
+    "within_20pct": 0.2,
+    "within_30pct": 0.25,
+    "mean_signed": 0.6614115177147554,
+    "over_count": 14
+   },
+   "fat": {
+    "MAPE": 0.43802386193031023,
+    "median_APE": 0.3242611384663993,
+    "within_20pct": 0.25,
+    "within_30pct": 0.45,
+    "mean_signed": 0.05203819944582541,
+    "over_count": 8
+   }
+  },
+  "ingredients": {
+   "recall": 0.59375,
+   "mass_weighted_recall": 0.7324716849500347,
+   "precision": 0.6579761904761905
+  }
+ },
+ "rows": [
+  {
+   "photo": "photo01",
+   "dish_id": "dish_1568401302",
+   "gt": {
+    "kcal": 716.47937,
+    "mass": 561.0,
+    "protein": 44.677963,
+    "carbs": 69.864967,
+    "fat": 28.946722
+   },
+   "pred": {
+    "kcal": 509.0,
+    "grams": 450.0,
+    "protein": 23.0,
+    "carbs": 64.0,
+    "fat": 19.0
+   },
+   "ape": {
+    "kcal": 0.2895817781885332,
+    "grams": 0.19786096256684493,
+    "protein": 0.4852048201033695,
+    "carbs": 0.08394718056619126,
+    "fat": 0.3436217061123536
+   },
+   "signed": {
+    "kcal": -0.2895817781885332,
+    "grams": -0.19786096256684493,
+    "protein": -0.4852048201033695,
+    "carbs": -0.08394718056619126,
+    "fat": -0.3436217061123536
+   },
+   "gt_major": [
+    "fried rice 118g",
+    "squash 113g",
+    "carrot 75g",
+    "avocado 25g",
+    "tuna salad 228g"
+   ],
+   "gt_minor": [
+    "salt",
+    "olive oil"
+   ],
+   "pred_items": [
+    "roasted kabocha squash 100g",
+    "fried brown rice with vegetables 150g",
+    "tuna salad 100g",
+    "shredded carrot 60g",
+    "avocado 40g"
+   ],
+   "missed": [],
+   "extra": [],
+   "recall": 1.0,
+   "mass_recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "photo": "photo02",
+   "dish_id": "dish_1560526447",
+   "gt": {
+    "kcal": 88.592773,
+    "mass": 70.0,
+    "protein": 1.750025,
+    "carbs": 3.411251,
+    "fat": 8.15613
+   },
+   "pred": {
+    "kcal": 125.0,
+    "grams": 235.0,
+    "protein": 5.0,
+    "carbs": 9.0,
+    "fat": 8.0
+   },
+   "ape": {
+    "kcal": 0.41095030403890853,
+    "grams": 2.357142857142857,
+    "protein": 1.8571020413994086,
+    "carbs": 1.6383282848433023,
+    "fat": 0.01914265711802034
+   },
+   "signed": {
+    "kcal": 0.41095030403890853,
+    "grams": 2.357142857142857,
+    "protein": 1.8571020413994086,
+    "carbs": 1.6383282848433023,
+    "fat": -0.01914265711802034
+   },
+   "gt_major": [
+    "spinach (raw) 43g"
+   ],
+   "gt_minor": [
+    "salt",
+    "carrot",
+    "cucumbers",
+    "almonds",
+    "mustard greens",
+    "olive oil",
+    "mustard",
+    "parsley",
+    "vinegar",
+    "blueberries",
+    "garlic",
+    "tomatoes"
+   ],
+   "pred_items": [
+    "spinach leaves 120g",
+    "mixed salad greens 100g",
+    "vinaigrette dressing 15g"
+   ],
+   "missed": [],
+   "extra": [
+    "vinaigrette dressing"
+   ],
+   "recall": 1.0,
+   "mass_recall": 1.0,
+   "precision": 0.6666666666666666
+  },
+  {
+   "photo": "photo03",
+   "dish_id": "dish_1565117429",
+   "gt": {
+    "kcal": 390.872986,
+    "mass": 147.0,
+    "protein": 16.464001,
+    "carbs": 49.245003,
+    "fat": 13.818
+   },
+   "pred": {
+    "kcal": 640.0,
+    "grams": 240.0,
+    "protein": 26.0,
+    "carbs": 80.0,
+    "fat": 24.0
+   },
+   "ape": {
+    "kcal": 0.6373605312289347,
+    "grams": 0.6326530612244898,
+    "protein": 0.5792030138968043,
+    "carbs": 0.6245303102123886,
+    "fat": 0.7368649587494572
+   },
+   "signed": {
+    "kcal": 0.6373605312289347,
+    "grams": 0.6326530612244898,
+    "protein": 0.5792030138968043,
+    "carbs": 0.6245303102123886,
+    "fat": 0.7368649587494572
+   },
+   "gt_major": [
+    "cheese pizza 147g"
+   ],
+   "gt_minor": [],
+   "pred_items": [
+    "cheese pizza (3 slices) 240g"
+   ],
+   "missed": [],
+   "extra": [],
+   "recall": 1.0,
+   "mass_recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "photo": "photo04",
+   "dish_id": "dish_1561577947",
+   "gt": {
+    "kcal": 623.204285,
+    "mass": 424.0,
+    "protein": 67.202637,
+    "carbs": 12.882619,
+    "fat": 33.782948
+   },
+   "pred": {
+    "kcal": 423.0,
+    "grams": 355.0,
+    "protein": 39.0,
+    "carbs": 28.0,
+    "fat": 16.0
+   },
+   "ape": {
+    "kcal": 0.32124985308790044,
+    "grams": 0.16273584905660377,
+    "protein": 0.4196656300853194,
+    "carbs": 1.1734710931061456,
+    "fat": 0.5263882832250163
+   },
+   "signed": {
+    "kcal": -0.32124985308790044,
+    "grams": -0.16273584905660377,
+    "protein": -0.4196656300853194,
+    "carbs": 1.1734710931061456,
+    "fat": -0.5263882832250163
+   },
+   "gt_major": [
+    "olive oil 18g",
+    "arugula 120g",
+    "wheat berry 20g",
+    "chard 20g",
+    "chicken 198g"
+   ],
+   "gt_minor": [
+    "basil",
+    "blueberries",
+    "vinegar",
+    "mustard",
+    "walnuts",
+    "white wine",
+    "salt",
+    "rosemary",
+    "oregano",
+    "cream",
+    "mushroom",
+    "pepper",
+    "shallots",
+    "garlic",
+    "butter",
+    "lemon juice",
+    "thyme"
+   ],
+   "pred_items": [
+    "grilled chicken 130g",
+    "arugula and spinach salad 120g",
+    "penne pasta 80g",
+    "cherry tomato 15g",
+    "olive oil dressing 10g"
+   ],
+   "missed": [
+    "wheat berry",
+    "chard"
+   ],
+   "extra": [
+    "penne pasta",
+    "cherry tomato"
+   ],
+   "recall": 0.6,
+   "mass_recall": 0.8929294090047499,
+   "precision": 0.6
+  },
+  {
+   "photo": "photo05",
+   "dish_id": "dish_1559850338",
+   "gt": {
+    "kcal": 307.117004,
+    "mass": 130.0,
+    "protein": 11.725,
+    "carbs": 19.129,
+    "fat": 23.438
+   },
+   "pred": {
+    "kcal": 314.0,
+    "grams": 240.0,
+    "protein": 12.0,
+    "carbs": 27.0,
+    "fat": 20.5
+   },
+   "ape": {
+    "kcal": 0.022411640874173126,
+    "grams": 0.8461538461538461,
+    "protein": 0.023454157782516024,
+    "carbs": 0.41146949657587945,
+    "fat": 0.12535199249082682
+   },
+   "signed": {
+    "kcal": 0.022411640874173126,
+    "grams": 0.8461538461538461,
+    "protein": 0.023454157782516024,
+    "carbs": 0.41146949657587945,
+    "fat": -0.12535199249082682
+   },
+   "gt_major": [
+    "almonds 47g",
+    "orange 53g",
+    "broccoli 30g"
+   ],
+   "gt_minor": [],
+   "pred_items": [
+    "tangerine 120g",
+    "almonds 40g",
+    "broccoli florets 80g"
+   ],
+   "missed": [
+    "orange"
+   ],
+   "extra": [
+    "tangerine"
+   ],
+   "recall": 0.6666666666666666,
+   "mass_recall": 0.5923076923076923,
+   "precision": 0.6666666666666666
+  },
+  {
+   "photo": "photo06",
+   "dish_id": "dish_1560456348",
+   "gt": {
+    "kcal": 210.282761,
+    "mass": 149.0,
+    "protein": 29.940079,
+    "carbs": 4.561613,
+    "fat": 7.533189
+   },
+   "pred": {
+    "kcal": 282.0,
+    "grams": 230.0,
+    "protein": 24.4,
+    "carbs": 6.2,
+    "fat": 16.4
+   },
+   "ape": {
+    "kcal": 0.3410514426334739,
+    "grams": 0.5436241610738255,
+    "protein": 0.1850388905119456,
+    "carbs": 0.3591683468106566,
+    "fat": 1.1770328608508294
+   },
+   "signed": {
+    "kcal": 0.3410514426334739,
+    "grams": 0.5436241610738255,
+    "protein": -0.1850388905119456,
+    "carbs": 0.3591683468106566,
+    "fat": 1.1770328608508294
+   },
+   "gt_major": [
+    "green beans 11g",
+    "chicken 92g"
+   ],
+   "gt_minor": [
+    "parsley",
+    "pumpkin seeds",
+    "garlic",
+    "olive oil",
+    "thyme",
+    "zucchini",
+    "spinach (raw)",
+    "vinegar",
+    "pepper",
+    "salt",
+    "mixed greens",
+    "carrot",
+    "lemon juice",
+    "mustard",
+    "arugula",
+    "rosemary",
+    "wheat berry",
+    "squash",
+    "basil",
+    "lettuce"
+   ],
+   "pred_items": [
+    "roasted chicken leg with skin 120g",
+    "green beans 60g",
+    "arugula 50g"
+   ],
+   "missed": [],
+   "extra": [],
+   "recall": 1.0,
+   "mass_recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "photo": "photo07",
+   "dish_id": "dish_1563565354",
+   "gt": {
+    "kcal": 272.315186,
+    "mass": 193.0,
+    "protein": 20.039701,
+    "carbs": 23.045525,
+    "fat": 15.777068
+   },
+   "pred": {
+    "kcal": 402.0,
+    "grams": 290.0,
+    "protein": 26.6,
+    "carbs": 26.3,
+    "fat": 22.4
+   },
+   "ape": {
+    "kcal": 0.4762305617432589,
+    "grams": 0.5025906735751295,
+    "protein": 0.32736511388069117,
+    "carbs": 0.14121939074939707,
+    "fat": 0.41978218006032547
+   },
+   "signed": {
+    "kcal": 0.4762305617432589,
+    "grams": 0.5025906735751295,
+    "protein": 0.32736511388069117,
+    "carbs": 0.14121939074939707,
+    "fat": 0.41978218006032547
+   },
+   "gt_major": [
+    "fish 29g",
+    "corn on the cob 88g",
+    "ground turkey 44g"
+   ],
+   "gt_minor": [
+    "shallots",
+    "mushroom",
+    "cream",
+    "olive oil",
+    "thyme",
+    "onions",
+    "lemon juice",
+    "salt",
+    "parsley",
+    "carrot",
+    "white rice",
+    "cherry tomatoes",
+    "eggs",
+    "chard",
+    "wheat berry",
+    "kale",
+    "celery",
+    "chive",
+    "garlic"
+   ],
+   "pred_items": [
+    "chicken salad with mayonnaise 160g",
+    "sweet corn on the cob 120g",
+    "lettuce garnish 10g"
+   ],
+   "missed": [
+    "fish",
+    "ground turkey"
+   ],
+   "extra": [
+    "chicken salad with mayonnaise",
+    "lettuce garnish"
+   ],
+   "recall": 0.3333333333333333,
+   "mass_recall": 0.5472772546125088,
+   "precision": 0.3333333333333333
+  },
+  {
+   "photo": "photo08",
+   "dish_id": "dish_1560526490",
+   "gt": {
+    "kcal": 141.67276,
+    "mass": 170.0,
+    "protein": 2.338025,
+    "carbs": 16.85125,
+    "fat": 8.34413
+   },
+   "pred": {
+    "kcal": 156.0,
+    "grams": 320.0,
+    "protein": 4.4,
+    "carbs": 23.3,
+    "fat": 5.8
+   },
+   "ape": {
+    "kcal": 0.10112910908208457,
+    "grams": 0.8823529411764706,
+    "protein": 0.8819302616524632,
+    "carbs": 0.38268674430680216,
+    "fat": 0.304900570820445
+   },
+   "signed": {
+    "kcal": 0.10112910908208457,
+    "grams": 0.8823529411764706,
+    "protein": 0.8819302616524632,
+    "carbs": 0.38268674430680216,
+    "fat": -0.304900570820445
+   },
+   "gt_major": [
+    "spinach (raw) 43g",
+    "pineapple 56g",
+    "berries 44g"
+   ],
+   "gt_minor": [
+    "parsley",
+    "cucumbers",
+    "blueberries",
+    "mustard greens",
+    "almonds",
+    "olive oil",
+    "mustard",
+    "salt",
+    "carrot",
+    "tomatoes",
+    "garlic",
+    "vinegar"
+   ],
+   "pred_items": [
+    "mixed salad greens 160g",
+    "strawberries 50g",
+    "pineapple chunks 100g",
+    "vinaigrette dressing 10g"
+   ],
+   "missed": [
+    "spinach (raw)",
+    "berries"
+   ],
+   "extra": [
+    "strawberries",
+    "vinaigrette dressing"
+   ],
+   "recall": 0.3333333333333333,
+   "mass_recall": 0.3917608468487153,
+   "precision": 0.5
+  },
+  {
+   "photo": "photo09",
+   "dish_id": "dish_1568305257",
+   "gt": {
+    "kcal": 837.147766,
+    "mass": 420.0,
+    "protein": 52.072983,
+    "carbs": 9.31325,
+    "fat": 65.496887
+   },
+   "pred": {
+    "kcal": 460.0,
+    "grams": 270.0,
+    "protein": 28.0,
+    "carbs": 8.0,
+    "fat": 34.0
+   },
+   "ape": {
+    "kcal": 0.4505151674740299,
+    "grams": 0.35714285714285715,
+    "protein": 0.46229314345214295,
+    "carbs": 0.1410087778165517,
+    "fat": 0.480891359004589
+   },
+   "signed": {
+    "kcal": -0.4505151674740299,
+    "grams": -0.35714285714285715,
+    "protein": -0.46229314345214295,
+    "carbs": -0.1410087778165517,
+    "fat": -0.480891359004589
+   },
+   "gt_major": [
+    "turkey bacon 82g",
+    "bell peppers 15g",
+    "olive oil 12g",
+    "cucumbers 15g",
+    "scrambled eggs 276g",
+    "radishes 12g"
+   ],
+   "gt_minor": [
+    "salt",
+    "mustard",
+    "vinegar",
+    "garlic"
+   ],
+   "pred_items": [
+    "scrambled eggs 110g",
+    "pan-fried cured pork slices 60g",
+    "sauteed spinach with carrot 100g"
+   ],
+   "missed": [
+    "turkey bacon",
+    "bell peppers",
+    "olive oil",
+    "cucumbers",
+    "radishes"
+   ],
+   "extra": [
+    "pan-fried cured pork slices",
+    "sauteed spinach with carrot"
+   ],
+   "recall": 0.16666666666666666,
+   "mass_recall": 0.6697255783912673,
+   "precision": 0.3333333333333333
+  },
+  {
+   "photo": "photo10",
+   "dish_id": "dish_1560368570",
+   "gt": {
+    "kcal": 555.932739,
+    "mass": 452.0,
+    "protein": 46.5131,
+    "carbs": 27.133636,
+    "fat": 39.187859
+   },
+   "pred": {
+    "kcal": 408.0,
+    "grams": 320.0,
+    "protein": 51.0,
+    "carbs": 11.0,
+    "fat": 18.0
+   },
+   "ape": {
+    "kcal": 0.26609826804965336,
+    "grams": 0.2920353982300885,
+    "protein": 0.09646529687335392,
+    "carbs": 0.5945991167567811,
+    "fat": 0.540674064383053
+   },
+   "signed": {
+    "kcal": -0.26609826804965336,
+    "grams": -0.2920353982300885,
+    "protein": 0.09646529687335392,
+    "carbs": -0.5945991167567811,
+    "fat": -0.540674064383053
+   },
+   "gt_major": [
+    "honeydew melons 137g",
+    "mixed greens 17g",
+    "pork 107g",
+    "olive oil 11g",
+    "arugula 26g",
+    "brown rice 14g",
+    "fish 81g",
+    "country rice 16g"
+   ],
+   "gt_minor": [
+    "pepper",
+    "cherry tomatoes",
+    "lettuce",
+    "mustard",
+    "lemon juice",
+    "onions",
+    "carrot",
+    "broccoli",
+    "green onions",
+    "shallots",
+    "vinegar",
+    "pumpkin seeds",
+    "basil",
+    "parsley",
+    "salt",
+    "garlic"
+   ],
+   "pred_items": [
+    "pan-seared chicken thigh 80g",
+    "sliced chicken breast 90g",
+    "spinach and arugula greens 100g",
+    "cucumber 50g"
+   ],
+   "missed": [
+    "honeydew melons",
+    "pork",
+    "olive oil",
+    "brown rice",
+    "fish",
+    "country rice"
+   ],
+   "extra": [
+    "pan-seared chicken thigh",
+    "sliced chicken breast",
+    "cucumber"
+   ],
+   "recall": 0.25,
+   "mass_recall": 0.10630619546261777,
+   "precision": 0.25
+  },
+  {
+   "photo": "photo11",
+   "dish_id": "dish_1563898019",
+   "gt": {
+    "kcal": 343.977386,
+    "mass": 237.0,
+    "protein": 24.180925,
+    "carbs": 10.499256,
+    "fat": 22.634478
+   },
+   "pred": {
+    "kcal": 470.0,
+    "grams": 215.0,
+    "protein": 21.0,
+    "carbs": 38.0,
+    "fat": 26.0
+   },
+   "ape": {
+    "kcal": 0.3663688926341221,
+    "grams": 0.09282700421940929,
+    "protein": 0.13154687010525853,
+    "carbs": 2.6193040725933336,
+    "fat": 0.1486900647763999
+   },
+   "signed": {
+    "kcal": 0.3663688926341221,
+    "grams": -0.09282700421940929,
+    "protein": -0.13154687010525853,
+    "carbs": 2.6193040725933336,
+    "fat": 0.1486900647763999
+   },
+   "gt_major": [
+    "bacon 10g",
+    "chia seeds 11g",
+    "greek yogurt 43g",
+    "scrambled eggs 128g",
+    "milk 46g"
+   ],
+   "gt_minor": [],
+   "pred_items": [
+    "scrambled eggs 100g",
+    "crispy pork strip 25g",
+    "grey speckled cake (unidentified) 90g"
+   ],
+   "missed": [
+    "bacon",
+    "chia seeds",
+    "greek yogurt",
+    "milk"
+   ],
+   "extra": [
+    "crispy pork strip",
+    "grey speckled cake (unidentified)"
+   ],
+   "recall": 0.2,
+   "mass_recall": 0.540084388185654,
+   "precision": 0.3333333333333333
+  },
+  {
+   "photo": "photo12",
+   "dish_id": "dish_1564773847",
+   "gt": {
+    "kcal": 238.027573,
+    "mass": 161.0,
+    "protein": 17.603327,
+    "carbs": 5.8212,
+    "fat": 15.737777
+   },
+   "pred": {
+    "kcal": 226.0,
+    "grams": 190.0,
+    "protein": 22.8,
+    "carbs": 3.5,
+    "fat": 13.2
+   },
+   "ape": {
+    "kcal": 0.05053016693994519,
+    "grams": 0.18012422360248448,
+    "protein": 0.29520970666510943,
+    "carbs": 0.39874939874939874,
+    "fat": 0.16125384163214412
+   },
+   "signed": {
+    "kcal": -0.05053016693994519,
+    "grams": 0.18012422360248448,
+    "protein": 0.29520970666510943,
+    "carbs": -0.39874939874939874,
+    "fat": -0.16125384163214412
+   },
+   "gt_major": [
+    "salmon 65g",
+    "cherry tomatoes 59g",
+    "mayonnaise 10g",
+    "lentils 13g"
+   ],
+   "gt_minor": [
+    "garlic",
+    "shallots",
+    "pepper",
+    "olive oil",
+    "parsley",
+    "chive",
+    "lemon juice",
+    "pickles",
+    "arugula",
+    "kale",
+    "salt"
+   ],
+   "pred_items": [
+    "cherry tomatoes 90g",
+    "pan-fried salmon-like fish 100g"
+   ],
+   "missed": [
+    "mayonnaise",
+    "lentils"
+   ],
+   "extra": [],
+   "recall": 0.5,
+   "mass_recall": 0.8418740852280088,
+   "precision": 1.0
+  },
+  {
+   "photo": "photo13",
+   "dish_id": "dish_1558375886",
+   "gt": {
+    "kcal": 1050.511108,
+    "mass": 277.0,
+    "protein": 44.874004,
+    "carbs": 42.757,
+    "fat": 84.153
+   },
+   "pred": {
+    "kcal": 487.0,
+    "grams": 180.0,
+    "protein": 19.1,
+    "carbs": 24.6,
+    "fat": 37.2
+   },
+   "ape": {
+    "kcal": 0.5364161346878399,
+    "grams": 0.35018050541516244,
+    "protein": 0.5743638120636616,
+    "carbs": 0.4246556119465818,
+    "fat": 0.5579480232433781
+   },
+   "signed": {
+    "kcal": -0.5364161346878399,
+    "grams": -0.35018050541516244,
+    "protein": -0.5743638120636616,
+    "carbs": -0.4246556119465818,
+    "fat": -0.5579480232433781
+   },
+   "gt_major": [
+    "almonds 119g",
+    "sausage 92g",
+    "grapes 66g"
+   ],
+   "gt_minor": [],
+   "pred_items": [
+    "almonds 40g",
+    "red grapes 80g",
+    "pork sausage slices 60g"
+   ],
+   "missed": [],
+   "extra": [],
+   "recall": 1.0,
+   "mass_recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "photo": "photo14",
+   "dish_id": "dish_1558641320",
+   "gt": {
+    "kcal": 211.589996,
+    "mass": 336.0,
+    "protein": 4.52,
+    "carbs": 49.055996,
+    "fat": 3.092
+   },
+   "pred": {
+    "kcal": 254.0,
+    "grams": 440.0,
+    "protein": 5.7,
+    "carbs": 59.0,
+    "fat": 2.4
+   },
+   "ape": {
+    "kcal": 0.2004348258506512,
+    "grams": 0.30952380952380953,
+    "protein": 0.26106194690265505,
+    "carbs": 0.20270720830945924,
+    "fat": 0.22380336351875812
+   },
+   "signed": {
+    "kcal": 0.2004348258506512,
+    "grams": 0.30952380952380953,
+    "protein": 0.26106194690265505,
+    "carbs": 0.20270720830945924,
+    "fat": -0.22380336351875812
+   },
+   "gt_major": [
+    "apple 154g",
+    "corn on the cob 110g",
+    "cherry tomatoes 64g"
+   ],
+   "gt_minor": [
+    "carrot"
+   ],
+   "pred_items": [
+    "apple 150g",
+    "carrot sticks 80g",
+    "sweet corn on the cob 140g",
+    "cherry tomatoes 70g"
+   ],
+   "missed": [],
+   "extra": [],
+   "recall": 1.0,
+   "mass_recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "photo": "photo15",
+   "dish_id": "dish_1562700568",
+   "gt": {
+    "kcal": 246.864426,
+    "mass": 318.0,
+    "protein": 23.56325,
+    "carbs": 16.653193,
+    "fat": 21.832207
+   },
+   "pred": {
+    "kcal": 531.0,
+    "grams": 480.0,
+    "protein": 45.9,
+    "carbs": 27.5,
+    "fat": 25.8
+   },
+   "ape": {
+    "kcal": 1.1509782053409348,
+    "grams": 0.5094339622641509,
+    "protein": 0.947948606410406,
+    "carbs": 0.6513349722182405,
+    "fat": 0.18174035268170552
+   },
+   "signed": {
+    "kcal": 1.1509782053409348,
+    "grams": 0.5094339622641509,
+    "protein": 0.947948606410406,
+    "carbs": 0.6513349722182405,
+    "fat": 0.18174035268170552
+   },
+   "gt_major": [
+    "fish 97g",
+    "mixed greens 30g",
+    "cauliflower 124g",
+    "lentils 19g"
+   ],
+   "gt_minor": [
+    "pepper",
+    "arugula",
+    "lemon juice",
+    "parsley",
+    "snow peas",
+    "chive",
+    "salt",
+    "corn",
+    "apple",
+    "millet",
+    "vinegar",
+    "olive oil",
+    "onions",
+    "artichokes",
+    "garlic"
+   ],
+   "pred_items": [
+    "seasoned ground meat 100g",
+    "fish or chicken fillet 80g",
+    "sweet corn kernels 30g",
+    "edamame 20g",
+    "apple slices 40g",
+    "cauliflower mash 150g",
+    "arugula 60g"
+   ],
+   "missed": [
+    "mixed greens",
+    "lentils"
+   ],
+   "extra": [
+    "seasoned ground meat",
+    "edamame"
+   ],
+   "recall": 0.5,
+   "mass_recall": 0.8184217918712624,
+   "precision": 0.7142857142857143
+  },
+  {
+   "photo": "photo16",
+   "dish_id": "dish_1563221054",
+   "gt": {
+    "kcal": 298.877594,
+    "mass": 170.0,
+    "protein": 26.901321,
+    "carbs": 6.509885,
+    "fat": 17.89109
+   },
+   "pred": {
+    "kcal": 429.0,
+    "grams": 310.0,
+    "protein": 43.3,
+    "carbs": 16.1,
+    "fat": 21.5
+   },
+   "ape": {
+    "kcal": 0.4353702271840425,
+    "grams": 0.8235294117647058,
+    "protein": 0.6095863842522825,
+    "carbs": 1.4731619682989794,
+    "fat": 0.20171549078340123
+   },
+   "signed": {
+    "kcal": 0.4353702271840425,
+    "grams": 0.8235294117647058,
+    "protein": 0.6095863842522825,
+    "carbs": 1.4731619682989794,
+    "fat": 0.20171549078340123
+   },
+   "gt_major": [
+    "chicken breast 11g",
+    "white rice 11g",
+    "pork 84g",
+    "spinach (raw) 30g"
+   ],
+   "gt_minor": [
+    "cherry tomatoes",
+    "vinegar",
+    "wheat berry",
+    "onions",
+    "zucchini",
+    "parsley",
+    "rosemary",
+    "olive oil",
+    "parmesan cheese",
+    "thyme",
+    "mustard",
+    "arugula",
+    "cranberries",
+    "garlic",
+    "salt",
+    "apple"
+   ],
+   "pred_items": [
+    "pan-seared pork 120g",
+    "spinach salad with carrot 100g",
+    "lettuce 20g",
+    "crispy coated fillet 70g"
+   ],
+   "missed": [
+    "chicken breast",
+    "white rice"
+   ],
+   "extra": [
+    "lettuce",
+    "crispy coated fillet"
+   ],
+   "recall": 0.5,
+   "mass_recall": 0.8390560801997391,
+   "precision": 0.5
+  },
+  {
+   "photo": "photo17",
+   "dish_id": "dish_1564773976",
+   "gt": {
+    "kcal": 516.089478,
+    "mass": 463.0,
+    "protein": 52.714333,
+    "carbs": 26.4142,
+    "fat": 22.14978
+   },
+   "pred": {
+    "kcal": 441.0,
+    "grams": 460.0,
+    "protein": 52.3,
+    "carbs": 25.0,
+    "fat": 16.0
+   },
+   "ape": {
+    "kcal": 0.1454970139887254,
+    "grams": 0.0064794816414686825,
+    "protein": 0.007859968559215313,
+    "carbs": 0.05353938411914807,
+    "fat": 0.27764519557304856
+   },
+   "signed": {
+    "kcal": -0.1454970139887254,
+    "grams": -0.0064794816414686825,
+    "protein": -0.007859968559215313,
+    "carbs": -0.05353938411914807,
+    "fat": -0.27764519557304856
+   },
+   "gt_major": [
+    "cherry tomatoes 59g",
+    "chicken breast 106g",
+    "mayonnaise 10g",
+    "salmon 65g",
+    "olives 21g",
+    "broccoli 58g",
+    "lentils 13g",
+    "pineapple 117g"
+   ],
+   "gt_minor": [
+    "shallots",
+    "olive oil",
+    "arugula",
+    "pepper",
+    "pickles",
+    "chive",
+    "salt",
+    "garlic",
+    "parsley",
+    "kale",
+    "lemon juice"
+   ],
+   "pred_items": [
+    "grilled chicken breast 120g",
+    "pineapple chunks 120g",
+    "cherry tomatoes 75g",
+    "kalamata olives 25g",
+    "broccoli 60g",
+    "baked fish fillet 60g"
+   ],
+   "missed": [
+    "mayonnaise",
+    "salmon",
+    "lentils"
+   ],
+   "extra": [
+    "baked fish fillet"
+   ],
+   "recall": 0.625,
+   "mass_recall": 0.8043299485119489,
+   "precision": 0.8333333333333334
+  },
+  {
+   "photo": "photo18",
+   "dish_id": "dish_1561574456",
+   "gt": {
+    "kcal": 203.657364,
+    "mass": 217.0,
+    "protein": 9.027951,
+    "carbs": 23.013418,
+    "fat": 9.303671
+   },
+   "pred": {
+    "kcal": 452.0,
+    "grams": 430.0,
+    "protein": 16.6,
+    "carbs": 54.9,
+    "fat": 21.8
+   },
+   "ape": {
+    "kcal": 1.2194139761133311,
+    "grams": 0.9815668202764977,
+    "protein": 0.8387339497079682,
+    "carbs": 1.385564803976532,
+    "fat": 1.3431611027518064
+   },
+   "signed": {
+    "kcal": 1.2194139761133311,
+    "grams": 0.9815668202764977,
+    "protein": 0.8387339497079682,
+    "carbs": 1.385564803976532,
+    "fat": 1.3431611027518064
+   },
+   "gt_major": [
+    "caesar salad 50g",
+    "cheese pizza 45g",
+    "arugula 22g",
+    "cauliflower 90g"
+   ],
+   "gt_minor": [
+    "walnuts",
+    "salt",
+    "mustard",
+    "vinegar",
+    "blueberries",
+    "chard",
+    "olive oil",
+    "pepper"
+   ],
+   "pred_items": [
+    "cheese flatbread slice 100g",
+    "mixed greens 120g",
+    "creamy dressing 15g",
+    "broccoli 60g",
+    "cauliflower 60g",
+    "roasted potato 60g",
+    "black olives 15g"
+   ],
+   "missed": [
+    "caesar salad",
+    "arugula"
+   ],
+   "extra": [
+    "mixed greens",
+    "creamy dressing",
+    "broccoli",
+    "roasted potato"
+   ],
+   "recall": 0.5,
+   "mass_recall": 0.6534156173650806,
+   "precision": 0.42857142857142855
+  },
+  {
+   "photo": "photo19",
+   "dish_id": "dish_1566850099",
+   "gt": {
+    "kcal": 113.057968,
+    "mass": 112.0,
+    "protein": 1.525551,
+    "carbs": 4.140735,
+    "fat": 10.687347
+   },
+   "pred": {
+    "kcal": 113.0,
+    "grams": 213.0,
+    "protein": 3.6,
+    "carbs": 9.1,
+    "fat": 7.5
+   },
+   "ape": {
+    "kcal": 0.00051272812545156,
+    "grams": 0.9017857142857143,
+    "protein": 1.3598031137602085,
+    "carbs": 1.1976774654741245,
+    "fat": 0.2982355677232152
+   },
+   "signed": {
+    "kcal": -0.00051272812545156,
+    "grams": 0.9017857142857143,
+    "protein": 1.3598031137602085,
+    "carbs": 1.1976774654741245,
+    "fat": -0.2982355677232152
+   },
+   "gt_major": [
+    "cucumbers 13g",
+    "olive oil 10g",
+    "mixed greens 39g",
+    "lettuce 26g",
+    "cherry tomatoes 10g"
+   ],
+   "gt_minor": [
+    "onions",
+    "salt",
+    "lime",
+    "pepper",
+    "vinegar"
+   ],
+   "pred_items": [
+    "mixed salad greens 150g",
+    "broccoli florets 40g",
+    "shredded carrot 10g",
+    "nut garnish 3g",
+    "light vinaigrette dressing 10g"
+   ],
+   "missed": [
+    "cucumbers",
+    "olive oil",
+    "lettuce",
+    "cherry tomatoes"
+   ],
+   "extra": [
+    "broccoli florets",
+    "shredded carrot",
+    "light vinaigrette dressing"
+   ],
+   "recall": 0.2,
+   "mass_recall": 0.39473684793758657,
+   "precision": 0.25
+  },
+  {
+   "photo": "photo20",
+   "dish_id": "dish_1563208459",
+   "gt": {
+    "kcal": 186.485947,
+    "mass": 161.0,
+    "protein": 6.94117,
+    "carbs": 22.543018,
+    "fat": 8.039566
+   },
+   "pred": {
+    "kcal": 477.0,
+    "grams": 300.0,
+    "protein": 7.5,
+    "carbs": 82.6,
+    "fat": 13.6
+   },
+   "ape": {
+    "kcal": 1.5578334865093078,
+    "grams": 0.8633540372670807,
+    "protein": 0.08050948183087295,
+    "carbs": 2.6641056667745193,
+    "fat": 0.6916336031074313
+   },
+   "signed": {
+    "kcal": 1.5578334865093078,
+    "grams": 0.8633540372670807,
+    "protein": 0.08050948183087295,
+    "carbs": 2.6641056667745193,
+    "fat": 0.6916336031074313
+   },
+   "gt_major": [
+    "raspberries 57g",
+    "yam 31g",
+    "sweet potato 31g",
+    "chicken apple sausage 39g"
+   ],
+   "gt_minor": [
+    "olive oil"
+   ],
+   "pred_items": [
+    "round savory cakes (unidentified) 60g",
+    "raspberries 80g",
+    "roasted sweet potato 100g",
+    "roasted yellow potato 60g"
+   ],
+   "missed": [
+    "yam",
+    "chicken apple sausage"
+   ],
+   "extra": [
+    "round savory cakes (unidentified)"
+   ],
+   "recall": 0.5,
+   "mass_recall": 0.5572079630738617,
+   "precision": 0.75
+  }
+ ]
+}

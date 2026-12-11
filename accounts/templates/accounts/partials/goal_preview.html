@@ -1,0 +1,16 @@
+{# 依目前填寫的資料計算的每日目標（HTMX 即時更新） #}
+<div id="goal-preview" class="rounded-3xl bg-lime-400/10 p-4 ring-1 ring-lime-400/30" aria-live="polite">
+  <p class="text-sm font-semibold text-lime-300">你的每日目標</p>
+  {% if preview.is_complete %}
+    <p class="mt-1 text-3xl font-bold">{{ preview.calorie_goal }} <span class="text-sm font-normal text-zinc-400">kcal</span></p>
+    {% with m=preview.macro_goals %}
+      <p class="mt-1 text-xs text-zinc-300">蛋白質 {{ m.protein }} g · 碳水 {{ m.carbs }} g · 脂肪 {{ m.fat }} g · 飲水 {{ preview.water_goal_ml }} ml</p>
+    {% endwith %}
+    <p class="mt-2 text-[11px] leading-relaxed text-zinc-500">
+      基礎代謝 {{ preview.bmr|floatformat:0 }} kcal × 活動係數 ＝ 每日消耗 {{ preview.tdee|floatformat:0 }} kcal{% if preview.calorie_goal_override %}；目前使用你自訂的目標{% else %}，再依目標體重調整（減重 −500、增重 +300 kcal）{% endif %}。
+      以 Mifflin-St Jeor 公式估算，僅供參考。
+    </p>
+  {% else %}
+    <p class="mt-1 text-sm text-zinc-400">填完性別、出生年、身高、體重與目標體重後，這裡會顯示建議的熱量與營養素目標。</p>
+  {% endif %}
+</div>

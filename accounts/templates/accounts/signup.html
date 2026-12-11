@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+{% block title %}註冊｜DAKA{% endblock %}
+{% block header %}
+  <h1 class="text-2xl font-bold">註冊帳號</h1>
+  <p class="text-sm text-zinc-400">註冊後紀錄會保存在雲端，換裝置也看得到</p>
+{% endblock %}
+{% block content %}
+{% if me.is_guest %}
+  <p class="mb-4 rounded-2xl bg-zinc-900 p-3 text-xs text-zinc-400 ring-1 ring-white/5">註冊後會建立全新的帳號，訪客模式的展示資料不會帶過去。</p>
+{% endif %}
+<form method="post" class="card space-y-4 p-5">
+  {% csrf_token %}
+  {% include "accounts/_form_errors.html" %}
+  {% include "accounts/_field.html" with field=form.username %}
+  {% include "accounts/_field.html" with field=form.password1 %}
+  {% include "accounts/_field.html" with field=form.password2 %}
+  <div>
+    <label class="flex items-start gap-3 text-sm text-zinc-300">
+      <input type="checkbox" name="agree" class="mt-0.5 size-5 shrink-0 accent-lime-400" {% if form.agree.value %}checked{% endif %} required>
+      <span>我已閱讀並同意<a href="{% url 'legal' %}" target="_blank" class="text-lime-400 underline underline-offset-2">隱私權政策與使用條款</a>，了解 AI 建議僅供參考</span>
+    </label>
+    {% for error in form.agree.errors %}<p class="mt-1 text-xs text-rose-400" role="alert">{{ error }}</p>{% endfor %}
+  </div>
+  <button class="tap h-12 w-full rounded-2xl bg-lime-400 font-semibold text-zinc-950">建立帳號</button>
+</form>
+<p class="mt-4 text-center text-sm text-zinc-400">已經有帳號？<a href="{% url 'accounts:login' %}" class="font-semibold text-lime-400">登入</a></p>
+{% endblock %}

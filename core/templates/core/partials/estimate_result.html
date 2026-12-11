@@ -1,0 +1,31 @@
+{# AI 文字估算結果：勾選後加入，餐別與狀態沿用頁面上方的選項 #}
+<form hx-post="{% url 'core:meal_add' %}" hx-include="#meal-opts [name='slot']:checked, #meal-opts [name='planned']:checked, #meal-opts [name='d'], #meal-opts [name='csrfmiddlewaretoken']" hx-target="#estimate-result"
+      class="card space-y-3 p-4">
+  <input type="hidden" name="mode" value="estimate">
+  <div class="flex items-center justify-between">
+    <h2 class="font-semibold">AI 估算結果</h2>
+    <span class="text-sm text-zinc-400">約 {{ total_kcal }} kcal</span>
+  </div>
+  <ul class="space-y-2.5">
+    {% for item in items %}
+      <li>
+        <label class="tap flex cursor-pointer items-start gap-3 rounded-2xl bg-zinc-800/60 p-3 has-[:checked]:ring-1 has-[:checked]:ring-lime-400/50">
+          <input type="checkbox" name="item" value="{{ forloop.counter0 }}" checked class="mt-0.5 size-5 shrink-0 accent-lime-400" aria-label="加入 {{ item.name }}">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="flex items-center gap-2 font-medium">
+                <span class="size-2.5 shrink-0 rounded-full {% if item.light == 'green' %}bg-lime-400{% elif item.light == 'yellow' %}bg-amber-400{% else %}bg-rose-500{% endif %}" aria-hidden="true"></span>
+                {{ item.name }}
+              </p>
+              <p class="shrink-0 font-bold">{{ item.kcal }} <span class="text-xs font-normal text-zinc-400">kcal</span></p>
+            </div>
+            <p class="text-xs text-zinc-500">{{ item.desc }}{% if item.grams %} · 約 {{ item.grams }} g{% endif %}</p>
+            <p class="mt-1.5 text-xs text-zinc-400">蛋白質 {{ item.protein }}g · 碳水 {{ item.carbs }}g · 脂肪 {{ item.fat }}g</p>
+          </div>
+        </label>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="text-[11px] text-zinc-500">AI 依描述估算，實際熱量會因店家與份量不同。今天還可以估算 {{ text_left }} 次。</p>
+  <button class="tap flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-lime-400 font-semibold text-zinc-950">加入勾選的餐點</button>
+</form>

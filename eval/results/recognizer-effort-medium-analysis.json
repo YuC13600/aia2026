@@ -1,0 +1,1230 @@
+{
+ "summary": {
+  "model_id": "claude-opus-5-5 (effort=medium, core.recognizer)",
+  "missing": [],
+  "n": 20,
+  "totals": {
+   "kcal": {
+    "MAPE": 0.3313577317191353,
+    "median_APE": 0.19062360456600613,
+    "within_20pct": 0.55,
+    "within_30pct": 0.7,
+    "mean_signed": 0.18301381945914053,
+    "over_count": 12,
+    "MAE": 105.7292968
+   },
+   "grams": {
+    "MAPE": 0.325726220914987,
+    "median_APE": 0.3060200668896321,
+    "within_20pct": 0.35,
+    "within_30pct": 0.45,
+    "mean_signed": 0.26051001490062814,
+    "over_count": 14
+   },
+   "protein": {
+    "MAPE": 0.49704790016702805,
+    "median_APE": 0.26727492632080796,
+    "within_20pct": 0.4,
+    "within_30pct": 0.55,
+    "mean_signed": 0.33177943901736795,
+    "over_count": 11
+   },
+   "carbs": {
+    "MAPE": 0.4918327142406173,
+    "median_APE": 0.34527744346853956,
+    "within_20pct": 0.35,
+    "within_30pct": 0.45,
+    "mean_signed": 0.38647367299996754,
+    "over_count": 14
+   },
+   "fat": {
+    "MAPE": 0.5527447578439737,
+    "median_APE": 0.355957507327702,
+    "within_20pct": 0.3,
+    "within_30pct": 0.35,
+    "mean_signed": 0.16189234487780574,
+    "over_count": 5
+   }
+  },
+  "ingredients": {
+   "recall": null,
+   "mass_weighted_recall": null,
+   "precision": null
+  }
+ },
+ "rows": [
+  {
+   "photo": "photo01",
+   "dish_id": "dish_1568401302",
+   "gt": {
+    "kcal": 716.47937,
+    "mass": 561.0,
+    "protein": 44.677963,
+    "carbs": 69.864967,
+    "fat": 28.946722
+   },
+   "pred": {
+    "kcal": 757.0,
+    "grams": 570.0,
+    "protein": 33.0,
+    "carbs": 95.0,
+    "fat": 28.0
+   },
+   "ape": {
+    "kcal": 0.05655519432471584,
+    "grams": 0.016042780748663103,
+    "protein": 0.26138082884396496,
+    "carbs": 0.35976590384705986,
+    "fat": 0.03270567216557375
+   },
+   "signed": {
+    "kcal": 0.05655519432471584,
+    "grams": 0.016042780748663103,
+    "protein": -0.26138082884396496,
+    "carbs": 0.35976590384705986,
+    "fat": -0.03270567216557375
+   },
+   "gt_major": [
+    "fried rice 118g",
+    "squash 113g",
+    "carrot 75g",
+    "avocado 25g",
+    "tuna salad 228g"
+   ],
+   "gt_minor": [
+    "salt",
+    "olive oil"
+   ],
+   "pred_items": [
+    "地瓜 120g",
+    "炒飯 200g",
+    "鮪魚沙拉 130g",
+    "紅蘿蔔絲 80g",
+    "酪梨 40g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo02",
+   "dish_id": "dish_1560526447",
+   "gt": {
+    "kcal": 88.592773,
+    "mass": 70.0,
+    "protein": 1.750025,
+    "carbs": 3.411251,
+    "fat": 8.15613
+   },
+   "pred": {
+    "kcal": 100.0,
+    "grams": 110.0,
+    "protein": 3.0,
+    "carbs": 6.0,
+    "fat": 8.0
+   },
+   "ape": {
+    "kcal": 0.12876024323112684,
+    "grams": 0.5714285714285714,
+    "protein": 0.7142612248396452,
+    "carbs": 0.7588855232288683,
+    "fat": 0.01914265711802034
+   },
+   "signed": {
+    "kcal": 0.12876024323112684,
+    "grams": 0.5714285714285714,
+    "protein": 0.7142612248396452,
+    "carbs": 0.7588855232288683,
+    "fat": -0.01914265711802034
+   },
+   "gt_major": [
+    "spinach (raw) 43g"
+   ],
+   "gt_minor": [
+    "salt",
+    "carrot",
+    "cucumbers",
+    "almonds",
+    "mustard greens",
+    "olive oil",
+    "mustard",
+    "parsley",
+    "vinegar",
+    "blueberries",
+    "garlic",
+    "tomatoes"
+   ],
+   "pred_items": [
+    "菠菜沙拉 50g",
+    "綜合生菜沙拉 60g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo03",
+   "dish_id": "dish_1565117429",
+   "gt": {
+    "kcal": 390.872986,
+    "mass": 147.0,
+    "protein": 16.464001,
+    "carbs": 49.245003,
+    "fat": 13.818
+   },
+   "pred": {
+    "kcal": 610.0,
+    "grams": 250.0,
+    "protein": 27.0,
+    "carbs": 68.0,
+    "fat": 25.0
+   },
+   "ape": {
+    "kcal": 0.5606092563275784,
+    "grams": 0.7006802721088435,
+    "protein": 0.6399415913543738,
+    "carbs": 0.3808507636805303,
+    "fat": 0.8092343320306846
+   },
+   "signed": {
+    "kcal": 0.5606092563275784,
+    "grams": 0.7006802721088435,
+    "protein": 0.6399415913543738,
+    "carbs": 0.3808507636805303,
+    "fat": 0.8092343320306846
+   },
+   "gt_major": [
+    "cheese pizza 147g"
+   ],
+   "gt_minor": [],
+   "pred_items": [
+    "起司披薩 150g",
+    "墨西哥軟夾餅 100g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo04",
+   "dish_id": "dish_1561577947",
+   "gt": {
+    "kcal": 623.204285,
+    "mass": 424.0,
+    "protein": 67.202637,
+    "carbs": 12.882619,
+    "fat": 33.782948
+   },
+   "pred": {
+    "kcal": 560.0,
+    "grams": 360.0,
+    "protein": 55.0,
+    "carbs": 36.0,
+    "fat": 22.0
+   },
+   "ape": {
+    "kcal": 0.10141824522275232,
+    "grams": 0.1509433962264151,
+    "protein": 0.18157973473570682,
+    "carbs": 1.794462833993616,
+    "fat": 0.3487838894343974
+   },
+   "signed": {
+    "kcal": -0.10141824522275232,
+    "grams": -0.1509433962264151,
+    "protein": -0.18157973473570682,
+    "carbs": 1.794462833993616,
+    "fat": -0.3487838894343974
+   },
+   "gt_major": [
+    "olive oil 18g",
+    "arugula 120g",
+    "wheat berry 20g",
+    "chard 20g",
+    "chicken 198g"
+   ],
+   "gt_minor": [
+    "basil",
+    "blueberries",
+    "vinegar",
+    "mustard",
+    "walnuts",
+    "white wine",
+    "salt",
+    "rosemary",
+    "oregano",
+    "cream",
+    "mushroom",
+    "pepper",
+    "shallots",
+    "garlic",
+    "butter",
+    "lemon juice",
+    "thyme"
+   ],
+   "pred_items": [
+    "奶油醬烤雞胸 200g",
+    "芝麻葉沙拉 80g",
+    "筆管麵 80g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo05",
+   "dish_id": "dish_1559850338",
+   "gt": {
+    "kcal": 307.117004,
+    "mass": 130.0,
+    "protein": 11.725,
+    "carbs": 19.129,
+    "fat": 23.438
+   },
+   "pred": {
+    "kcal": 231.0,
+    "grams": 170.0,
+    "protein": 9.0,
+    "carbs": 19.0,
+    "fat": 15.0
+   },
+   "ape": {
+    "kcal": 0.2478436654715478,
+    "grams": 0.3076923076923077,
+    "protein": 0.23240938166311298,
+    "carbs": 0.006743687594751494,
+    "fat": 0.3600136530420684
+   },
+   "signed": {
+    "kcal": -0.2478436654715478,
+    "grams": 0.3076923076923077,
+    "protein": -0.23240938166311298,
+    "carbs": -0.006743687594751494,
+    "fat": -0.3600136530420684
+   },
+   "gt_major": [
+    "almonds 47g",
+    "orange 53g",
+    "broccoli 30g"
+   ],
+   "gt_minor": [],
+   "pred_items": [
+    "杏仁果 30g",
+    "燙青花菜 70g",
+    "橘子 70g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo06",
+   "dish_id": "dish_1560456348",
+   "gt": {
+    "kcal": 210.282761,
+    "mass": 149.0,
+    "protein": 29.940079,
+    "carbs": 4.561613,
+    "fat": 7.533189
+   },
+   "pred": {
+    "kcal": 385.0,
+    "grams": 240.0,
+    "protein": 32.0,
+    "carbs": 7.0,
+    "fat": 27.0
+   },
+   "ape": {
+    "kcal": 0.8308681043045655,
+    "grams": 0.610738255033557,
+    "protein": 0.06880145506630089,
+    "carbs": 0.534544907689451,
+    "fat": 2.584139466034902
+   },
+   "signed": {
+    "kcal": 0.8308681043045655,
+    "grams": 0.610738255033557,
+    "protein": 0.06880145506630089,
+    "carbs": 0.534544907689451,
+    "fat": 2.584139466034902
+   },
+   "gt_major": [
+    "green beans 11g",
+    "chicken 92g"
+   ],
+   "gt_minor": [
+    "parsley",
+    "pumpkin seeds",
+    "garlic",
+    "olive oil",
+    "thyme",
+    "zucchini",
+    "spinach (raw)",
+    "vinegar",
+    "pepper",
+    "salt",
+    "mixed greens",
+    "carrot",
+    "lemon juice",
+    "mustard",
+    "arugula",
+    "rosemary",
+    "wheat berry",
+    "squash",
+    "basil",
+    "lettuce"
+   ],
+   "pred_items": [
+    "香煎雞腿 150g",
+    "炒四季豆 50g",
+    "芝麻葉沙拉 40g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo07",
+   "dish_id": "dish_1563565354",
+   "gt": {
+    "kcal": 272.315186,
+    "mass": 193.0,
+    "protein": 20.039701,
+    "carbs": 23.045525,
+    "fat": 15.777068
+   },
+   "pred": {
+    "kcal": 325.0,
+    "grams": 240.0,
+    "protein": 28.0,
+    "carbs": 26.0,
+    "fat": 14.0
+   },
+   "ape": {
+    "kcal": 0.19346998150885356,
+    "grams": 0.24352331606217617,
+    "protein": 0.3972264356638853,
+    "carbs": 0.128201679067845,
+    "fat": 0.11263613746229653
+   },
+   "signed": {
+    "kcal": 0.19346998150885356,
+    "grams": 0.24352331606217617,
+    "protein": 0.3972264356638853,
+    "carbs": 0.128201679067845,
+    "fat": -0.11263613746229653
+   },
+   "gt_major": [
+    "fish 29g",
+    "corn on the cob 88g",
+    "ground turkey 44g"
+   ],
+   "gt_minor": [
+    "shallots",
+    "mushroom",
+    "cream",
+    "olive oil",
+    "thyme",
+    "onions",
+    "lemon juice",
+    "salt",
+    "parsley",
+    "carrot",
+    "white rice",
+    "cherry tomatoes",
+    "eggs",
+    "chard",
+    "wheat berry",
+    "kale",
+    "celery",
+    "chive",
+    "garlic"
+   ],
+   "pred_items": [
+    "清蒸魚片 60g",
+    "肉燥蒸肉餅 70g",
+    "水煮玉米 110g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo08",
+   "dish_id": "dish_1560526490",
+   "gt": {
+    "kcal": 141.67276,
+    "mass": 170.0,
+    "protein": 2.338025,
+    "carbs": 16.85125,
+    "fat": 8.34413
+   },
+   "pred": {
+    "kcal": 140.0,
+    "grams": 237.0,
+    "protein": 2.0,
+    "carbs": 21.0,
+    "fat": 6.0
+   },
+   "ape": {
+    "kcal": 0.01180720979812923,
+    "grams": 0.3941176470588235,
+    "protein": 0.14457715379433497,
+    "carbs": 0.24619835323789035,
+    "fat": 0.28093162498666724
+   },
+   "signed": {
+    "kcal": -0.01180720979812923,
+    "grams": 0.3941176470588235,
+    "protein": -0.14457715379433497,
+    "carbs": 0.24619835323789035,
+    "fat": -0.28093162498666724
+   },
+   "gt_major": [
+    "spinach (raw) 43g",
+    "pineapple 56g",
+    "berries 44g"
+   ],
+   "gt_minor": [
+    "parsley",
+    "cucumbers",
+    "blueberries",
+    "mustard greens",
+    "almonds",
+    "olive oil",
+    "mustard",
+    "salt",
+    "carrot",
+    "tomatoes",
+    "garlic",
+    "vinegar"
+   ],
+   "pred_items": [
+    "菠菜生菜沙拉 90g",
+    "油醋醬 12g",
+    "鳳梨塊 90g",
+    "草莓 35g",
+    "黑莓 10g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo09",
+   "dish_id": "dish_1568305257",
+   "gt": {
+    "kcal": 837.147766,
+    "mass": 420.0,
+    "protein": 52.072983,
+    "carbs": 9.31325,
+    "fat": 65.496887
+   },
+   "pred": {
+    "kcal": 610.0,
+    "grams": 380.0,
+    "protein": 49.0,
+    "carbs": 8.0,
+    "fat": 43.0
+   },
+   "ape": {
+    "kcal": 0.2713353307807788,
+    "grams": 0.09523809523809523,
+    "protein": 0.05901300104125014,
+    "carbs": 0.1410087778165517,
+    "fat": 0.3434802481528626
+   },
+   "signed": {
+    "kcal": -0.2713353307807788,
+    "grams": -0.09523809523809523,
+    "protein": -0.05901300104125014,
+    "carbs": -0.1410087778165517,
+    "fat": -0.3434802481528626
+   },
+   "gt_major": [
+    "turkey bacon 82g",
+    "bell peppers 15g",
+    "olive oil 12g",
+    "cucumbers 15g",
+    "scrambled eggs 276g",
+    "radishes 12g"
+   ],
+   "gt_minor": [
+    "salt",
+    "mustard",
+    "vinegar",
+    "garlic"
+   ],
+   "pred_items": [
+    "炒蛋 150g",
+    "炒菠菜 120g",
+    "煙燻牛胸肉片 110g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo10",
+   "dish_id": "dish_1560368570",
+   "gt": {
+    "kcal": 555.932739,
+    "mass": 452.0,
+    "protein": 46.5131,
+    "carbs": 27.133636,
+    "fat": 39.187859
+   },
+   "pred": {
+    "kcal": 520.0,
+    "grams": 430.0,
+    "protein": 65.0,
+    "carbs": 13.0,
+    "fat": 23.0
+   },
+   "ape": {
+    "kcal": 0.06463504751426408,
+    "grams": 0.048672566371681415,
+    "protein": 0.39745577052486286,
+    "carbs": 0.5208898652580141,
+    "fat": 0.4130835267116788
+   },
+   "signed": {
+    "kcal": -0.06463504751426408,
+    "grams": -0.048672566371681415,
+    "protein": 0.39745577052486286,
+    "carbs": -0.5208898652580141,
+    "fat": -0.4130835267116788
+   },
+   "gt_major": [
+    "honeydew melons 137g",
+    "mixed greens 17g",
+    "pork 107g",
+    "olive oil 11g",
+    "arugula 26g",
+    "brown rice 14g",
+    "fish 81g",
+    "country rice 16g"
+   ],
+   "gt_minor": [
+    "pepper",
+    "cherry tomatoes",
+    "lettuce",
+    "mustard",
+    "lemon juice",
+    "onions",
+    "carrot",
+    "broccoli",
+    "green onions",
+    "shallots",
+    "vinegar",
+    "pumpkin seeds",
+    "basil",
+    "parsley",
+    "salt",
+    "garlic"
+   ],
+   "pred_items": [
+    "香煎雞胸肉片 150g",
+    "香煎魚排 100g",
+    "芝麻葉菠菜沙拉 80g",
+    "小黃瓜丁 100g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo11",
+   "dish_id": "dish_1563898019",
+   "gt": {
+    "kcal": 343.977386,
+    "mass": 237.0,
+    "protein": 24.180925,
+    "carbs": 10.499256,
+    "fat": 22.634478
+   },
+   "pred": {
+    "kcal": 405.0,
+    "grams": 232.0,
+    "protein": 22.0,
+    "carbs": 15.0,
+    "fat": 27.0
+   },
+   "ape": {
+    "kcal": 0.17740298195067966,
+    "grams": 0.02109704641350211,
+    "protein": 0.09019195915788988,
+    "carbs": 0.42867266023421075,
+    "fat": 0.1928704518831845
+   },
+   "signed": {
+    "kcal": 0.17740298195067966,
+    "grams": -0.02109704641350211,
+    "protein": -0.09019195915788988,
+    "carbs": 0.42867266023421075,
+    "fat": 0.1928704518831845
+   },
+   "gt_major": [
+    "bacon 10g",
+    "chia seeds 11g",
+    "greek yogurt 43g",
+    "scrambled eggs 128g",
+    "milk 46g"
+   ],
+   "gt_minor": [],
+   "pred_items": [
+    "炒蛋 120g",
+    "培根 12g",
+    "奇亞籽布丁 100g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo12",
+   "dish_id": "dish_1564773847",
+   "gt": {
+    "kcal": 238.027573,
+    "mass": 161.0,
+    "protein": 17.603327,
+    "carbs": 5.8212,
+    "fat": 15.737777
+   },
+   "pred": {
+    "kcal": 171.0,
+    "grams": 140.0,
+    "protein": 15.0,
+    "carbs": 5.0,
+    "fat": 10.0
+   },
+   "ape": {
+    "kcal": 0.2815958342775691,
+    "grams": 0.13043478260869565,
+    "protein": 0.14788835087821753,
+    "carbs": 0.14107056964199824,
+    "fat": 0.36458624366071524
+   },
+   "signed": {
+    "kcal": -0.2815958342775691,
+    "grams": -0.13043478260869565,
+    "protein": -0.14788835087821753,
+    "carbs": -0.14107056964199824,
+    "fat": -0.36458624366071524
+   },
+   "gt_major": [
+    "salmon 65g",
+    "cherry tomatoes 59g",
+    "mayonnaise 10g",
+    "lentils 13g"
+   ],
+   "gt_minor": [
+    "garlic",
+    "shallots",
+    "pepper",
+    "olive oil",
+    "parsley",
+    "chive",
+    "lemon juice",
+    "pickles",
+    "arugula",
+    "kale",
+    "salt"
+   ],
+   "pred_items": [
+    "香煎鮭魚 70g",
+    "小番茄 70g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo13",
+   "dish_id": "dish_1558375886",
+   "gt": {
+    "kcal": 1050.511108,
+    "mass": 277.0,
+    "protein": 44.874004,
+    "carbs": 42.757,
+    "fat": 84.153
+   },
+   "pred": {
+    "kcal": 688.0,
+    "grams": 220.0,
+    "protein": 26.0,
+    "carbs": 33.0,
+    "fat": 53.0
+   },
+   "ape": {
+    "kcal": 0.345080699517934,
+    "grams": 0.20577617328519857,
+    "protein": 0.4205999535945132,
+    "carbs": 0.22819655261126828,
+    "fat": 0.37019476429836135
+   },
+   "signed": {
+    "kcal": -0.345080699517934,
+    "grams": -0.20577617328519857,
+    "protein": -0.4205999535945132,
+    "carbs": -0.22819655261126828,
+    "fat": -0.37019476429836135
+   },
+   "gt_major": [
+    "almonds 119g",
+    "sausage 92g",
+    "grapes 66g"
+   ],
+   "gt_minor": [],
+   "pred_items": [
+    "煎香腸片 90g",
+    "葡萄 70g",
+    "杏仁果 60g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo14",
+   "dish_id": "dish_1558641320",
+   "gt": {
+    "kcal": 211.589996,
+    "mass": 336.0,
+    "protein": 4.52,
+    "carbs": 49.055996,
+    "fat": 3.092
+   },
+   "pred": {
+    "kcal": 238.0,
+    "grams": 480.0,
+    "protein": 4.0,
+    "carbs": 57.0,
+    "fat": 2.0
+   },
+   "ape": {
+    "kcal": 0.1248168840647834,
+    "grams": 0.42857142857142855,
+    "protein": 0.11504424778761053,
+    "carbs": 0.16193747243456233,
+    "fat": 0.3531694695989651
+   },
+   "signed": {
+    "kcal": 0.1248168840647834,
+    "grams": 0.42857142857142855,
+    "protein": -0.11504424778761053,
+    "carbs": 0.16193747243456233,
+    "fat": -0.3531694695989651
+   },
+   "gt_major": [
+    "apple 154g",
+    "corn on the cob 110g",
+    "cherry tomatoes 64g"
+   ],
+   "gt_minor": [
+    "carrot"
+   ],
+   "pred_items": [
+    "水煮紅蘿蔔 70g",
+    "蘋果 180g",
+    "水煮玉米 100g",
+    "小番茄 130g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo15",
+   "dish_id": "dish_1562700568",
+   "gt": {
+    "kcal": 246.864426,
+    "mass": 318.0,
+    "protein": 23.56325,
+    "carbs": 16.653193,
+    "fat": 21.832207
+   },
+   "pred": {
+    "kcal": 400.0,
+    "grams": 420.0,
+    "protein": 30.0,
+    "carbs": 40.0,
+    "fat": 14.0
+   },
+   "ape": {
+    "kcal": 0.6203225652285761,
+    "grams": 0.32075471698113206,
+    "protein": 0.273169023797651,
+    "carbs": 1.4019417777719863,
+    "fat": 0.35874554505643885
+   },
+   "signed": {
+    "kcal": 0.6203225652285761,
+    "grams": 0.32075471698113206,
+    "protein": 0.273169023797651,
+    "carbs": 1.4019417777719863,
+    "fat": -0.35874554505643885
+   },
+   "gt_major": [
+    "fish 97g",
+    "mixed greens 30g",
+    "cauliflower 124g",
+    "lentils 19g"
+   ],
+   "gt_minor": [
+    "pepper",
+    "arugula",
+    "lemon juice",
+    "parsley",
+    "snow peas",
+    "chive",
+    "salt",
+    "corn",
+    "apple",
+    "millet",
+    "vinegar",
+    "olive oil",
+    "onions",
+    "artichokes",
+    "garlic"
+   ],
+   "pred_items": [
+    "香草烤魚排 100g",
+    "糙米雜糧飯沙拉 90g",
+    "芝麻葉菠菜沙拉 80g",
+    "水煮白花椰菜 150g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo16",
+   "dish_id": "dish_1563221054",
+   "gt": {
+    "kcal": 298.877594,
+    "mass": 170.0,
+    "protein": 26.901321,
+    "carbs": 6.509885,
+    "fat": 17.89109
+   },
+   "pred": {
+    "kcal": 355.0,
+    "grams": 240.0,
+    "protein": 38.0,
+    "carbs": 13.0,
+    "fat": 16.0
+   },
+   "ape": {
+    "kcal": 0.1877772276231587,
+    "grams": 0.4117647058823529,
+    "protein": 0.4125700369881464,
+    "carbs": 0.9969630799929646,
+    "fat": 0.10570009988212001
+   },
+   "signed": {
+    "kcal": 0.1877772276231587,
+    "grams": 0.4117647058823529,
+    "protein": 0.4125700369881464,
+    "carbs": 0.9969630799929646,
+    "fat": -0.10570009988212001
+   },
+   "gt_major": [
+    "chicken breast 11g",
+    "white rice 11g",
+    "pork 84g",
+    "spinach (raw) 30g"
+   ],
+   "gt_minor": [
+    "cherry tomatoes",
+    "vinegar",
+    "wheat berry",
+    "onions",
+    "zucchini",
+    "parsley",
+    "rosemary",
+    "olive oil",
+    "parmesan cheese",
+    "thyme",
+    "mustard",
+    "arugula",
+    "cranberries",
+    "garlic",
+    "salt",
+    "apple"
+   ],
+   "pred_items": [
+    "菠菜沙拉 90g",
+    "煎豬里肌 120g",
+    "酥炸雞排條 30g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo17",
+   "dish_id": "dish_1564773976",
+   "gt": {
+    "kcal": 516.089478,
+    "mass": 463.0,
+    "protein": 52.714333,
+    "carbs": 26.4142,
+    "fat": 22.14978
+   },
+   "pred": {
+    "kcal": 538.0,
+    "grams": 485.0,
+    "protein": 61.0,
+    "carbs": 26.0,
+    "fat": 22.0
+   },
+   "ape": {
+    "kcal": 0.042454889963867884,
+    "grams": 0.047516198704103674,
+    "protein": 0.15718053380282732,
+    "carbs": 0.015680959483913993,
+    "fat": 0.00676214391294179
+   },
+   "signed": {
+    "kcal": 0.042454889963867884,
+    "grams": 0.047516198704103674,
+    "protein": 0.15718053380282732,
+    "carbs": -0.015680959483913993,
+    "fat": -0.00676214391294179
+   },
+   "gt_major": [
+    "cherry tomatoes 59g",
+    "chicken breast 106g",
+    "mayonnaise 10g",
+    "salmon 65g",
+    "olives 21g",
+    "broccoli 58g",
+    "lentils 13g",
+    "pineapple 117g"
+   ],
+   "gt_minor": [
+    "shallots",
+    "olive oil",
+    "arugula",
+    "pepper",
+    "pickles",
+    "chive",
+    "salt",
+    "garlic",
+    "parsley",
+    "kale",
+    "lemon juice"
+   ],
+   "pred_items": [
+    "雞胸肉丁 130g",
+    "鳳梨 90g",
+    "小番茄 60g",
+    "黑橄欖 25g",
+    "燙花椰菜 100g",
+    "香草烤鮭魚 80g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo18",
+   "dish_id": "dish_1561574456",
+   "gt": {
+    "kcal": 203.657364,
+    "mass": 217.0,
+    "protein": 9.027951,
+    "carbs": 23.013418,
+    "fat": 9.303671
+   },
+   "pred": {
+    "kcal": 580.0,
+    "grams": 470.0,
+    "protein": 35.0,
+    "carbs": 25.0,
+    "fat": 39.0
+   },
+   "ape": {
+    "kcal": 1.8479205888179913,
+    "grams": 1.1658986175115207,
+    "protein": 2.876848689143306,
+    "carbs": 0.08632277048111664,
+    "fat": 3.1918937159321303
+   },
+   "signed": {
+    "kcal": 1.8479205888179913,
+    "grams": 1.1658986175115207,
+    "protein": 2.876848689143306,
+    "carbs": 0.08632277048111664,
+    "fat": 3.1918937159321303
+   },
+   "gt_major": [
+    "caesar salad 50g",
+    "cheese pizza 45g",
+    "arugula 22g",
+    "cauliflower 90g"
+   ],
+   "gt_minor": [
+    "walnuts",
+    "salt",
+    "mustard",
+    "vinegar",
+    "blueberries",
+    "chard",
+    "olive oil",
+    "pepper"
+   ],
+   "pred_items": [
+    "焗烤鮭魚 110g",
+    "凱薩沙拉 120g",
+    "燙花椰菜 150g",
+    "綜合生菜沙拉 90g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo19",
+   "dish_id": "dish_1566850099",
+   "gt": {
+    "kcal": 113.057968,
+    "mass": 112.0,
+    "protein": 1.525551,
+    "carbs": 4.140735,
+    "fat": 10.687347
+   },
+   "pred": {
+    "kcal": 95.0,
+    "grams": 150.0,
+    "protein": 4.0,
+    "carbs": 9.0,
+    "fat": 6.0
+   },
+   "ape": {
+    "kcal": 0.15972309001697255,
+    "grams": 0.3392857142857143,
+    "protein": 1.6220034597335649,
+    "carbs": 1.1735271636557276,
+    "fat": 0.4385884541785721
+   },
+   "signed": {
+    "kcal": -0.15972309001697255,
+    "grams": 0.3392857142857143,
+    "protein": 1.6220034597335649,
+    "carbs": 1.1735271636557276,
+    "fat": -0.4385884541785721
+   },
+   "gt_major": [
+    "cucumbers 13g",
+    "olive oil 10g",
+    "mixed greens 39g",
+    "lettuce 26g",
+    "cherry tomatoes 10g"
+   ],
+   "gt_minor": [
+    "onions",
+    "salt",
+    "lime",
+    "pepper",
+    "vinegar"
+   ],
+   "pred_items": [
+    "綠花椰生菜沙拉 150g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  },
+  {
+   "photo": "photo20",
+   "dish_id": "dish_1563208459",
+   "gt": {
+    "kcal": 186.485947,
+    "mass": 161.0,
+    "protein": 6.94117,
+    "carbs": 22.543018,
+    "fat": 8.039566
+   },
+   "pred": {
+    "kcal": 256.0,
+    "grams": 210.0,
+    "protein": 12.0,
+    "carbs": 30.0,
+    "fat": 11.0
+   },
+   "ape": {
+    "kcal": 0.3727575944368612,
+    "grams": 0.30434782608695654,
+    "protein": 0.7288151709293967,
+    "carbs": 0.33078898309001925,
+    "fat": 0.36823306133689293
+   },
+   "signed": {
+    "kcal": 0.3727575944368612,
+    "grams": 0.30434782608695654,
+    "protein": 0.7288151709293967,
+    "carbs": 0.33078898309001925,
+    "fat": 0.36823306133689293
+   },
+   "gt_major": [
+    "raspberries 57g",
+    "yam 31g",
+    "sweet potato 31g",
+    "chicken apple sausage 39g"
+   ],
+   "gt_minor": [
+    "olive oil"
+   ],
+   "pred_items": [
+    "香腸切片 60g",
+    "覆盆子 50g",
+    "烤地瓜馬鈴薯塊 100g"
+   ],
+   "missed": null,
+   "extra": null,
+   "recall": null,
+   "mass_recall": null,
+   "precision": null
+  }
+ ]
+}

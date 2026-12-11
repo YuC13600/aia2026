@@ -1,0 +1,20 @@
+{# AI 替換建議：兩個選項，點選即替換 #}
+{% if error %}
+  <p class="rounded-xl bg-rose-500/10 p-3 text-sm text-rose-300 ring-1 ring-rose-500/30" role="alert">{{ error }}</p>
+{% else %}
+  <div class="space-y-2">
+    <p class="text-xs text-lime-300">AI 建議的替代選擇</p>
+    {% for o in options %}
+      <div class="rounded-xl bg-zinc-900 p-3 ring-1 ring-lime-400/30">
+        <div class="flex items-baseline justify-between gap-2">
+          <p class="font-medium">{{ o.name }}</p>
+          <p class="shrink-0 text-sm font-semibold text-lime-400">{{ o.kcal }} kcal</p>
+        </div>
+        <p class="text-xs text-zinc-500">{{ o.desc }} · 蛋白質 {{ o.protein }}g</p>
+        <p class="mt-1 text-xs text-zinc-300">{{ o.reason }}</p>
+        <button type="button" hx-post="{% url 'core:meal_swap_apply' meal_id %}" hx-vals='{"option": "{{ forloop.counter0 }}"}' hx-target="#meals-body" hx-swap="outerHTML"
+                class="tap mt-2 h-10 w-full rounded-lg bg-lime-400 text-sm font-semibold text-zinc-950">換這個</button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

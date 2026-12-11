@@ -1,0 +1,27 @@
+{% load ui %}
+<li id="quest-{{ q.id }}" class="flex items-center gap-3 py-3">
+  <div class="grid size-11 shrink-0 place-items-center rounded-full {% if q.claimed %}bg-lime-400 text-zinc-950{% else %}bg-zinc-800 text-lime-400{% endif %}">
+    {% if q.claimed %}{% icon "check" "size-5" %}
+    {% elif q.kind == "meals" %}{% icon "utensils" "size-5" %}
+    {% elif q.kind == "burn" %}{% icon "flame" "size-5" %}
+    {% elif q.kind == "water" %}{% icon "droplet" "size-5" %}
+    {% elif q.id == "sleep" %}{% icon "moon" "size-5" %}
+    {% else %}{% icon "sparkles" "size-5" %}{% endif %}
+  </div>
+  <div class="min-w-0 flex-1">
+    <p class="font-medium {% if q.claimed %}text-zinc-500 line-through{% endif %}">{{ q.title }}</p>
+    <p class="truncate text-xs text-zinc-500">{{ q.subtitle }} · {{ q.progress }}</p>
+  </div>
+  {% if q.claimed %}
+    <span class="shrink-0 text-xs text-zinc-500">已領取</span>
+  {% elif q.done %}
+    <button type="button" hx-post="{% url 'core:claim' q.id %}" hx-target="#quest-{{ q.id }}" hx-swap="outerHTML"
+            {% if not q.verified %}hx-confirm="確定已經完成「{{ q.title }}」了嗎？誠實回報才有意義喔"{% endif %}
+            class="tap h-11 shrink-0 rounded-full bg-lime-400 px-4 text-sm font-semibold text-zinc-950">
+      {% if q.verified %}領取{% else %}回報完成{% endif %} +{{ q.payout }}
+    </button>
+  {% else %}
+    <span class="flex h-11 shrink-0 items-center rounded-full bg-zinc-800 px-4 text-sm text-zinc-500">+{{ q.payout }} 🪙</span>
+  {% endif %}
+</li>
+{% if oob_coins %}{% include "core/partials/coin_update.html" %}{% endif %}

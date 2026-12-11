@@ -1,0 +1,34 @@
+/*
+ * Tailwind 原始樣式。修改模板的 class 或這個檔案後要重新建置：
+ *   TAILWINDCSS_VERSION=v4.1.11 uv run tailwindcss -i assets/app.css -o core/static/core/app.css --minify
+ * （PowerShell：$env:TAILWINDCSS_VERSION="v4.1.11"; uv run tailwindcss -i assets/app.css -o core/static/core/app.css --minify）
+ * 產生的 core/static/core/app.css 要一起 commit，部署時不需要再建置。
+ */
+@import "tailwindcss" source(none);
+
+/* 掃描這些檔案裡用到的 class（包含 Python 裡組出來的 class，例如營養素進度條顏色） */
+@source "../core/templates";
+@source "../accounts/templates";
+@source "../core/*.py";
+@source "../core/templatetags";
+@source "../accounts/*.py";
+
+@theme {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-zinc-950 text-zinc-100 antialiased; }
+}
+@utility card { @apply rounded-3xl bg-zinc-900 ring-1 ring-white/5; }
+@utility tap { @apply transition active:scale-[.97]; }
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+/* HTMX 載入指示 */
+.htmx-indicator { display: none; }
+.htmx-request .htmx-indicator, .htmx-request.htmx-indicator { display: flex; }
+.htmx-request .hide-on-request { display: none; }
+
+/* toast：出現約 2.4 秒後淡出 */
+@keyframes toast { 0% {opacity:0; transform:translateY(-8px)} 10%,85% {opacity:1; transform:none} 100% {opacity:0; transform:translateY(-8px)} }
+.toast-anim { animation: toast 2.6s ease forwards; }

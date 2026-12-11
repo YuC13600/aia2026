@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+db.sqlite3
+staticfiles/
+media/
+.env
+
+# Anthropic API 金鑰（core/llm.py 讀取），絕對不要 commit
+api.key
+# 忘記密碼通知用的 Discord webhook 網址（accounts/notify.py 讀取），絕對不要 commit
+discord_webhook.url
+
+# 評估用照片（以 eval/fetch_data.py 下載）
+eval/data/images/
+
+# 正式環境（deploy/）
+.env.production
+backups/
+logs/

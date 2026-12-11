@@ -1,0 +1,89 @@
+{% extends "core/base.html" %}
+{% load ui %}
+
+{% block header %}
+  <p class="text-sm text-zinc-400">歡迎回來，</p>
+  <h1 class="text-2xl font-bold text-lime-400">繼續加油！🌱</h1>
+  <p class="text-xs text-zinc-500">小步伐，大改變。</p>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-4">
+
+  {% if state.cycle %}
+    <a href="{% url 'core:cycle' %}" class="tap flex items-center gap-3 rounded-2xl bg-pink-400/10 px-4 py-3 text-sm ring-1 ring-pink-400/30">
+      <span aria-hidden="true">🌸</span>
+      <span class="min-w-0 flex-1">週期第 {{ state.cycle.day }} 天 · {{ state.cycle.label }}{% if state.cycle.relaxed %}<span class="block text-xs text-pink-200/80">碳水放寬、改舒緩運動、今天不扣金幣</span>{% endif %}</span>
+      <span class="text-zinc-500" aria-hidden="true">›</span>
+    </a>
+  {% endif %}
+
+  {# 挑戰進度 + 體態預測 #}
+  <section class="card p-5" aria-labelledby="challenge-title">
+    <div class="flex items-center gap-5">
+      <div class="relative size-28 shrink-0">
+        <svg viewBox="0 0 36 36" class="size-28 -rotate-90" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5" fill="none" class="stroke-zinc-800" stroke-width="3.5"/>
+          <circle cx="18" cy="18" r="15.5" fill="none" class="stroke-lime-400" stroke-width="3.5"
+                  stroke-linecap="round" pathLength="100" stroke-dasharray="{{ challenge_pct }} 100"/>
+        </svg>
+        <div class="absolute inset-0 grid place-items-center text-2xl font-bold">{{ challenge_pct }}%</div>
+      </div>
+      <div class="min-w-0">
+        <h2 id="challenge-title" class="text-xl font-bold">第 <span class="text-lime-400">{{ state.day }}</span> / {{ state.total_days }} 天</h2>
+        <p class="mt-1 text-sm text-zinc-400">已完成 {{ challenge_pct }}% 的挑戰</p>
+        <p class="mt-3 text-xs text-zinc-500">距離目標日還有 {{ days_left }} 天</p>
+      </div>
+    </div>
+
+    <div class="mt-5 grid grid-cols-2 gap-3">
+      <div class="grid aspect-[4/5] place-items-center rounded-2xl bg-zinc-800/60 text-center">
+        <div><div class="text-4xl" aria-hidden="true">🧍</div><p class="mt-2 text-xs text-zinc-400">目前</p></div>
+      </div>
+      <div class="grid aspect-[4/5] place-items-center rounded-2xl bg-lime-400/10 text-center ring-1 ring-lime-400/30">
+        <div><div class="text-4xl" aria-hidden="true">🏃</div><p class="mt-2 text-xs text-lime-300">第 {{ state.total_days }} 天（AI 預測）</p></div>
+      </div>
+    </div>
+    <p class="mt-3 text-center text-xs text-zinc-500">上傳自拍生成預測體態（即將推出）</p>
+  </section>
+
+  {# 今日熱量 #}
+  <a href="{% url 'core:meals' %}" class="card tap flex items-center gap-4 p-4" aria-label="今日熱量，查看飲食紀錄">
+    <div class="grid size-12 shrink-0 place-items-center rounded-2xl bg-lime-400/15 text-lime-400">{% icon "utensils" %}</div>
+    <div class="min-w-0 flex-1">
+      <p class="text-xs text-zinc-400">今日熱量</p>
+      <p class="text-lg font-bold">{{ summary.kcal|floatformat:"g" }} <span class="text-sm font-normal text-zinc-400">/ {{ summary.goal|floatformat:"g" }} kcal</span></p>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-zinc-800">
+        <div class="h-full rounded-full {% if summary.over %}bg-rose-500{% else %}bg-lime-400{% endif %}" style="width: {{ summary.pct }}%"></div>
+      </div>
+    </div>
+    <div class="shrink-0 rounded-2xl bg-zinc-800 px-3 py-2 text-center">
+      {% if summary.over %}
+        <p class="text-lg font-bold text-rose-400">+{{ summary.over }}</p><p class="text-[10px] text-zinc-400">超標</p>
+      {% else %}
+        <p class="text-lg font-bold text-lime-400">{{ summary.left }}</p><p class="text-[10px] text-zinc-400">kcal 剩餘</p>
+      {% endif %}
+    </div>
+  </a>
+
+  {# 快捷操作 #}
+  <section aria-label="快捷操作" class="grid grid-cols-4 gap-2.5">
+    <a href="{% url 'core:scan' %}" class="tap flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-2xl bg-lime-400 p-2 text-center text-zinc-950">
+      {% icon "camera" %}<span class="text-xs font-semibold">拍照辨識</span>
+    </a>
+    <a href="{% url 'core:workout' %}"
+       class="tap card flex min-h-24 flex-col items-center justify-center gap-1.5 p-2 text-center">
+      {% icon "dumbbell" %}<span class="text-xs font-semibold">運動教練</span>
+    </a>
+    <button type="button" hx-post="{% url 'core:add_water' %}" hx-target="#activity" hx-swap="outerHTML"
+            class="tap card flex min-h-24 flex-col items-center justify-center gap-1.5 p-2 text-center">
+      {% icon "droplet" "size-6 text-sky-400" %}<span class="text-xs font-semibold">喝水 +250</span>
+    </button>
+    <a href="{% url 'core:meals' %}" class="tap card flex min-h-24 flex-col items-center justify-center gap-1.5 p-2 text-center">
+      {% icon "list" %}<span class="text-xs font-semibold">今日菜單</span>
+    </a>
+  </section>
+
+  {% include "core/partials/activity.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% load ui %}
+<section class="card p-5 text-center">
+  <div class="mx-auto grid size-14 place-items-center rounded-full bg-lime-400 text-zinc-950">{% icon "check" "size-7" %}</div>
+  <p class="mt-3 font-semibold">已將 {{ count }} 道餐點加入{{ slot_label }}</p>
+  <p class="mt-1 text-sm text-zinc-400">
+    今日 {{ summary.kcal }} / {{ summary.goal }} kcal
+    {% if summary.over %}<span class="text-rose-400">（超標 {{ summary.over }}）</span>{% else %}<span class="text-lime-400">（剩 {{ summary.left }}）</span>{% endif %}
+  </p>
+  <div class="mt-4 grid grid-cols-2 gap-3">
+    <a href="{% url 'core:meals' %}" class="tap flex h-12 items-center justify-center rounded-2xl bg-lime-400 font-semibold text-zinc-950">查看菜單</a>
+    {% if summary.over %}
+      <a href="{% url 'core:coach' %}" class="tap flex h-12 items-center justify-center rounded-2xl bg-zinc-800 font-semibold">AI 補救建議</a>
+    {% else %}
+      <a href="{% url 'core:scan' %}" class="tap flex h-12 items-center justify-center rounded-2xl bg-zinc-800 font-semibold">再拍一張</a>
+    {% endif %}
+  </div>
+</section>
+{% include "core/partials/toast.html" %}

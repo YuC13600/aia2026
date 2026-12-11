@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block title %}找不到頁面｜DAKA{% endblock %}
+{% block header %}
+  <h1 class="text-2xl font-bold">找不到這個頁面</h1>
+{% endblock %}
+{% block content %}
+<div class="card space-y-4 p-6 text-center">
+  <div class="text-5xl" aria-hidden="true">🥗</div>
+  <p class="text-sm text-zinc-400">網址可能打錯了，或這個頁面已經不存在。</p>
+  <a href="{% url 'core:home' %}" class="tap flex h-12 items-center justify-center rounded-2xl bg-lime-400 font-semibold text-zinc-950">回到首頁</a>
+</div>
+{% endblock %}

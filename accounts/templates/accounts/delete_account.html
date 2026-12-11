@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block title %}刪除帳號｜DAKA{% endblock %}
+{% block header %}
+  <h1 class="text-2xl font-bold">{% if is_guest %}清除訪客資料{% else %}刪除帳號{% endif %}</h1>
+{% endblock %}
+{% block content %}
+<form method="post" class="card space-y-4 p-5">
+  {% csrf_token %}
+  <p class="rounded-2xl bg-rose-500/10 p-3 text-sm text-rose-200 ring-1 ring-rose-500/30">
+    會永久刪除{% if is_guest %}這個訪客{% else %}你的帳號與{% endif %}所有資料：個人資料、飲食紀錄、任務、金幣、兌換與 AI 對話。<b>無法復原。</b>
+  </p>
+  {% if not is_guest %}
+    {% include "accounts/_form_errors.html" %}
+    {% include "accounts/_field.html" with field=form.password %}
+  {% endif %}
+  <button class="tap h-12 w-full rounded-2xl bg-rose-500 font-semibold text-white">確定刪除</button>
+</form>
+<p class="mt-4 text-center text-sm"><a href="{% url 'accounts:profile' %}" class="text-zinc-400">‹ 取消，返回</a></p>
+{% endblock %}

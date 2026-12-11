@@ -1,0 +1,170 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}新增餐點｜DAKA{% endblock %}
+
+{% block header %}
+  <a href="{% url 'core:meals' %}{% if day != None %}?d={{ day|date:'Y-m-d' }}{% endif %}" class="mb-1 inline-flex h-9 items-center text-sm text-zinc-400">‹ 返回菜單</a>
+  <h1 class="text-2xl font-bold">{% if is_future %}規劃 {{ day|date:"n月j日" }} 的菜單{% else %}新增餐點{% endif %}</h1>
+  <p class="text-sm text-zinc-400">{% if is_future %}計畫的餐點當天吃了再按「吃了」才會計入熱量{% else %}{{ day|date:"n月j日" }}{% endif %}</p>
+{% endblock %}
+
+{% block content %}
+<form method="post" id="meal-opts" class="space-y-4">
+  {% csrf_token %}
+  <input type="hidden" name="d" value="{{ day|date:'Y-m-d' }}">
+
+  {# 共用選項：餐別、已吃／計畫、份量 #}
+  <section class="card space-y-3 p-4" aria-label="餐點選項">
+    <fieldset>
+      <legend class="mb-1.5 text-sm text-zinc-400">餐別</legend>
+      <div class="grid grid-cols-4 gap-2">
+        {% for value, label in slots.items %}
+          <label class="tap">
+            <input type="radio" name="slot" value="{{ value }}" class="peer sr-only" {% if value == slot %}checked{% endif %}>
+            <span class="flex h-11 items-center justify-center rounded-xl bg-zinc-800 text-sm peer-checked:bg-lime-400 peer-checked:font-semibold peer-checked:text-zinc-950 peer-focus-visible:ring-2 peer-focus-visible:ring-lime-300">{{ label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% if not is_future %}
+      <fieldset>
+        <legend class="mb-1.5 text-sm text-zinc-400">狀態</legend>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="tap">
+            <input type="radio" name="planned" value="0" class="peer sr-only" checked>
+            <span class="flex h-11 items-center justify-center rounded-xl bg-zinc-800 text-sm peer-checked:bg-lime-400 peer-checked:font-semibold peer-checked:text-zinc-950 peer-focus-visible:ring-2 peer-focus-visible:ring-lime-300">已經吃了</span>
+          </label>
+          <label class="tap">
+            <input type="radio" name="planned" value="1" class="peer sr-only">
+            <span class="flex h-11 items-center justify-center rounded-xl bg-zinc-800 text-sm peer-checked:bg-sky-400 peer-checked:font-semibold peer-checked:text-zinc-950 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-300">計畫要吃</span>
+          </label>
+        </div>
+      </fieldset>
+    {% endif %}
+    <fieldset>
+      <legend class="mb-1.5 text-sm text-zinc-400">份量 <span class="text-xs text-zinc-500">（AI 估算的結果已含份量，加入後也可以再調整）</span></legend>
+      <div class="grid grid-cols-6 gap-1.5">
+        {% for value, label in portions.items %}
+          <label class="tap">
+            <input type="radio" name="portion" value="{{ value }}" class="peer sr-only" {% if value == 1.0 %}checked{% endif %}>
+            <span class="flex h-11 items-center justify-center rounded-xl bg-zinc-800 text-sm peer-checked:bg-lime-400 peer-checked:font-semibold peer-checked:text-zinc-950 peer-focus-visible:ring-2 peer-focus-visible:ring-lime-300">{{ label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  </section>
+
+  {# 分頁 #}
+  <div class="grid grid-cols-3 gap-1 rounded-2xl bg-zinc-900 p-1 ring-1 ring-white/5" role="tablist">
+    {% for key, label in tab_labels %}
+      <button type="button" role="tab" data-tab="{{ key }}" aria-selected="{% if tab == key %}true{% else %}false{% endif %}"
+              class="tap h-11 rounded-xl text-sm aria-selected:bg-zinc-800 aria-selected:font-semibold aria-selected:text-lime-400 text-zinc-400">{{ label }}</button>
+    {% endfor %}
+  </div>
+
+  {# 常見食物 #}
+  <section data-panel="catalog" class="space-y-3 {% if tab != 'catalog' %}hidden{% endif %}" aria-label="常見食物">
+    <label class="flex h-12 items-center gap-2 rounded-2xl bg-zinc-900 px-4 ring-1 ring-white/5 focus-within:ring-lime-400">
+      {% icon "search" "size-5 text-zinc-500" %}
+      <input type="search" id="food-filter" placeholder="搜尋，例如：便當、奶茶" class="h-full flex-1 bg-transparent text-base outline-none placeholder:text-zinc-500" aria-label="搜尋常見食物">
+    </label>
+    <input type="hidden" name="mode" value="catalog" id="mode-field">
+    {% for name, foods in categories %}
+      <div class="card p-3" data-category>
+        <h2 class="px-1 pb-1 text-sm font-semibold text-zinc-400">{{ name }}</h2>
+        <ul class="divide-y divide-white/5">
+          {% for f in foods %}
+            <li data-food="{{ f.name }} {{ f.desc }}">
+              <button name="food" value="{{ f.key }}" class="tap flex min-h-12 w-full items-center gap-3 px-1 py-2 text-left" onclick="document.getElementById('mode-field').value='catalog'">
+                <span class="min-w-0 flex-1"><span class="block truncate font-medium">{{ f.name }}</span><span class="block truncate text-xs text-zinc-500">{{ f.desc }}</span></span>
+                <span class="shrink-0 text-sm text-zinc-300">{{ f.kcal }} <span class="text-xs text-zinc-500">kcal</span></span>
+                <span class="grid size-8 shrink-0 place-items-center rounded-full bg-lime-400/15 text-lime-400">{% icon "plus" "size-4" %}</span>
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+    <p id="food-empty" class="hidden py-6 text-center text-sm text-zinc-500">找不到，試試「AI 估算」或「自訂」</p>
+    <p class="text-center text-[11px] text-zinc-500">熱量為一般份量的估計值，僅供參考</p>
+  </section>
+
+  {# 自訂 #}
+  <section data-panel="custom" class="card space-y-3 p-4 {% if tab != 'custom' %}hidden{% endif %}" aria-label="自訂餐點">
+    {% for message in messages %}{% if message.level_tag == 'error' %}<p class="text-sm text-rose-400" role="alert">{{ message }}</p>{% endif %}{% endfor %}
+    <div>
+      <label for="c-name" class="mb-1.5 block text-sm text-zinc-300">餐點名稱 <span class="text-rose-400" aria-hidden="true">*</span></label>
+      <input id="c-name" name="name" maxlength="40" class="h-12 w-full rounded-2xl bg-zinc-800 px-4 text-base outline-none ring-1 ring-transparent focus:ring-lime-400" placeholder="例如：媽媽煮的咖哩飯">
+    </div>
+    <div>
+      <label for="c-desc" class="mb-1.5 block text-sm text-zinc-300">說明</label>
+      <input id="c-desc" name="desc" maxlength="80" class="h-12 w-full rounded-2xl bg-zinc-800 px-4 text-base outline-none ring-1 ring-transparent focus:ring-lime-400" placeholder="選填，例如：一大盤">
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      {% for field, label, required in custom_fields %}
+        <div>
+          <label for="c-{{ field }}" class="mb-1.5 block text-sm text-zinc-300">{{ label }}{% if required %} <span class="text-rose-400" aria-hidden="true">*</span>{% endif %}</label>
+          <input id="c-{{ field }}" name="{{ field }}" type="number" inputmode="numeric" min="0" max="5000" class="h-12 w-full rounded-2xl bg-zinc-800 px-4 text-base outline-none ring-1 ring-transparent focus:ring-lime-400" placeholder="{% if required %}必填{% else %}選填{% endif %}">
+        </div>
+      {% endfor %}
+    </div>
+    <button name="mode" value="custom" class="tap flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-lime-400 font-semibold text-zinc-950" onclick="document.getElementById('mode-field').value='custom'">
+      {% icon "plus" "size-5" %}加入
+    </button>
+  </section>
+</form>
+
+{# AI 估算：獨立表單，結果用 hx-include 帶上方的餐別／狀態選項 #}
+<section data-panel="ai" class="mt-4 space-y-3 {% if tab != 'ai' %}hidden{% endif %}" aria-label="AI 估算">
+  {% if ai_enabled %}
+    <form hx-post="{% url 'core:meal_estimate' %}" hx-target="#estimate-result" hx-indicator="#estimate-loading" class="card space-y-3 p-4">
+      <label for="estimate-text" class="block text-sm text-zinc-300">吃了什麼？用一句話描述就好</label>
+      <textarea id="estimate-text" name="text" rows="2" maxlength="100" required class="w-full rounded-2xl bg-zinc-800 px-4 py-3 text-base outline-none ring-1 ring-transparent focus:ring-lime-400" placeholder="例如：大碗牛肉麵加一顆滷蛋、半糖珍奶"></textarea>
+      <button class="tap flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-lime-400 font-semibold text-zinc-950">
+        <span class="hide-on-request flex items-center gap-2">{% icon "sparkles" "size-5" %}AI 估算熱量</span>
+        <span id="estimate-loading" class="htmx-indicator items-center gap-2"><span class="size-4 animate-spin rounded-full border-2 border-zinc-950 border-t-transparent"></span>估算中…</span>
+      </button>
+      <p class="text-xs text-zinc-500">今天還可以 AI 估算 {{ text_left }} 次</p>
+    </form>
+    <div id="estimate-result"></div>
+  {% else %}
+    <div class="card space-y-3 p-5 text-sm">
+      <p>輸入「大碗牛肉麵加滷蛋」這樣的描述，AI 會幫你估算熱量與營養素。</p>
+      {% if is_member %}
+        <p class="text-zinc-400">AI 服務目前沒有開啟，請改用常見食物或自訂。</p>
+      {% else %}
+        <p class="text-zinc-400">AI 估算限會員使用。</p>
+        <a href="{% url 'accounts:signup' %}" class="tap flex h-12 items-center justify-center rounded-2xl bg-lime-400 font-semibold text-zinc-950">註冊會員</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // 分頁切換
+  document.querySelectorAll('[role="tab"]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[role="tab"]').forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+      document.querySelectorAll('[data-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== tab.dataset.tab));
+    });
+  });
+  // 常見食物搜尋
+  const filter = document.getElementById('food-filter');
+  filter?.addEventListener('input', () => {
+    const q = filter.value.trim();
+    let shown = 0;
+    document.querySelectorAll('[data-category]').forEach((cat) => {
+      let any = false;
+      cat.querySelectorAll('[data-food]').forEach((li) => {
+        const hit = !q || li.dataset.food.includes(q);
+        li.classList.toggle('hidden', !hit);
+        any ||= hit; shown += hit ? 1 : 0;
+      });
+      cat.classList.toggle('hidden', !any);
+    });
+    document.getElementById('food-empty').classList.toggle('hidden', shown > 0);
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% load ui %}
+{# 菜單掃描結果：推薦套餐 + 紅黃綠燈分組，勾選後加入飲食紀錄 #}
+<form hx-post="{% url 'core:meal_add' %}" hx-target="#scan-result" class="space-y-4">
+  <input type="hidden" name="mode" value="menu">
+
+  {% if guest_photo %}
+    <p class="rounded-2xl bg-sky-400/10 p-3 text-xs text-sky-200 ring-1 ring-sky-400/30">
+      訪客模式顯示的是範例菜單，不是你照片的辨識。<a href="{% url 'accounts:signup' %}" class="font-semibold text-sky-300 underline underline-offset-2">註冊會員</a>即可使用 AI 掃描菜單。
+    </p>
+  {% endif %}
+
+  {# 推薦套餐 #}
+  <section class="rounded-3xl bg-lime-400/10 p-4 ring-1 ring-lime-400/30" aria-labelledby="combo-title">
+    <div class="flex items-center gap-2">
+      {% icon "sparkles" "size-5 text-lime-400" %}
+      <h2 id="combo-title" class="font-semibold">推薦這樣點</h2>
+      {% if is_demo %}<span class="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] text-zinc-400">範例資料</span>{% endif %}
+    </div>
+    {% if combo %}
+      <p class="mt-2 text-lg font-bold">{% for c in combo %}{{ c.name }}{% if not forloop.last %} ＋ {% endif %}{% endfor %}</p>
+      <p class="mt-1 text-sm {% if budget.kcal > 0 and combo_kcal <= budget.kcal %}text-lime-300{% else %}text-amber-300{% endif %}">
+        共 {{ combo_kcal }} kcal · 蛋白質 {{ combo_protein }} g
+        {% if budget.kcal > 0 %}（今天還剩 {{ budget.kcal }} kcal）{% else %}（今天已超標，建議清淡）{% endif %}
+      </p>
+    {% else %}
+      <p class="mt-2 text-sm text-zinc-300">這份菜單沒有適合今天額度的組合，建議少量點或只點湯和青菜。</p>
+    {% endif %}
+    {% if reason %}<p class="mt-1 text-xs text-zinc-400">{{ reason }}</p>{% endif %}
+  </section>
+
+  {# 紅黃綠燈 #}
+  {% for light, label, dishes in groups %}
+    {% if dishes %}
+      <section class="card p-4" aria-label="{{ label }}">
+        <h3 class="flex items-center gap-2 text-sm font-semibold {% if light == 'green' %}text-lime-400{% elif light == 'yellow' %}text-amber-400{% else %}text-rose-400{% endif %}">
+          <span class="size-2.5 rounded-full {% if light == 'green' %}bg-lime-400{% elif light == 'yellow' %}bg-amber-400{% else %}bg-rose-500{% endif %}" aria-hidden="true"></span>
+          {{ label }}（{{ dishes|length }}）
+        </h3>
+        <ul class="mt-2 space-y-2">
+          {% for d in dishes %}
+            <li>
+              <label class="tap flex cursor-pointer items-start gap-3 rounded-2xl bg-zinc-800/60 p-3 has-[:checked]:ring-1 has-[:checked]:ring-lime-400/50">
+                <input type="checkbox" name="item" value="{{ d.index }}" {% if d.in_combo %}checked{% endif %} class="mt-0.5 size-5 shrink-0 accent-lime-400" aria-label="選擇 {{ d.name }}">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <p class="font-medium">{{ d.name }}{% if d.in_combo %} <span class="ml-1 rounded-full bg-lime-400 px-1.5 text-[10px] font-semibold text-zinc-950">推薦</span>{% endif %}</p>
+                    <p class="shrink-0 font-bold">{{ d.kcal }} <span class="text-xs font-normal text-zinc-400">kcal</span></p>
+                  </div>
+                  <p class="text-xs text-zinc-500">{% if d.price %}${{ d.price }} · {% endif %}蛋白質 {{ d.protein }}g · 碳水 {{ d.carbs }}g · 脂肪 {{ d.fat }}g</p>
+                  {% if d.desc %}<p class="mt-0.5 text-xs text-zinc-400">{{ d.desc }}</p>{% endif %}
+                </div>
+              </label>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  {% endfor %}
+  <p class="text-[11px] leading-relaxed text-zinc-500">熱量為 AI 依一般份量估計，實際會因店家做法不同。{% if scans_left is not None %}今天還可以掃描 {{ scans_left }} 次。{% endif %}</p>
+
+  <section class="card space-y-3 p-4" aria-label="加入飲食紀錄">
+    <fieldset>
+      <legend class="mb-2 text-sm text-zinc-400">加入到</legend>
+      <div class="grid grid-cols-4 gap-2">
+        {% for value, label in slots.items %}
+          <label class="tap">
+            <input type="radio" name="slot" value="{{ value }}" class="peer sr-only" {% if value == default_slot %}checked{% endif %}>
+            <span class="flex h-11 items-center justify-center rounded-xl bg-zinc-800 text-sm peer-checked:bg-lime-400 peer-checked:font-semibold peer-checked:text-zinc-950 peer-focus-visible:ring-2 peer-focus-visible:ring-lime-300">{{ label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="grid grid-cols-2 gap-2">
+      <button name="planned" value="1" class="tap h-12 rounded-2xl bg-zinc-800 text-sm font-semibold text-sky-300">加入今天的計畫</button>
+      <button name="planned" value="0" class="tap h-12 rounded-2xl bg-lime-400 text-sm font-semibold text-zinc-950">已經點了，記錄</button>
+    </div>
+  </section>
+</form>

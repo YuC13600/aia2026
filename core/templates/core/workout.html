@@ -1,0 +1,151 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}運動與健身教練｜DAKA{% endblock %}
+
+{% block header %}
+  <a href="{% url 'core:home' %}" class="mb-1 inline-flex h-9 items-center text-sm text-zinc-400">‹ 首頁</a>
+  <h1 class="text-2xl font-bold">運動與健身教練</h1>
+  <p class="text-sm text-zinc-400">{{ week.goal_label }}課表 · 依你的性別、目標與活動量安排</p>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-4">
+  {# 今日消耗與步數 #}
+  <section class="grid grid-cols-2 gap-3" aria-label="今日活動">
+    <div class="card p-4">
+      <div class="flex items-center gap-2 text-xs text-zinc-400">{% icon "flame" "size-4 text-orange-400" %}運動消耗</div>
+      <p class="mt-2 text-2xl font-bold">{{ state.active_kcal }} <span class="text-sm font-normal text-zinc-400">kcal</span></p>
+      <p class="text-xs text-zinc-500">目標 {{ burn_goal }}</p>
+      <div class="mt-3 h-2 overflow-hidden rounded-full bg-zinc-800"><div class="h-full rounded-full bg-orange-400" style="width: {{ state.burn_pct }}%"></div></div>
+    </div>
+    <form method="post" class="card p-4">
+      {% csrf_token %}<input type="hidden" name="action" value="steps">
+      <label for="steps" class="flex items-center gap-2 text-xs text-zinc-400">{% icon "footprints" "size-4 text-lime-400" %}今日步數</label>
+      <input id="steps" name="steps" type="number" inputmode="numeric" min="0" max="100000" value="{{ state.steps }}"
+             class="mt-1.5 h-10 w-full rounded-xl bg-zinc-800 px-3 text-lg font-bold outline-none ring-1 ring-transparent focus:ring-lime-400" aria-describedby="steps-help">
+      <button class="tap mt-2 h-9 w-full rounded-xl bg-zinc-800 text-xs font-semibold text-lime-400">更新步數</button>
+      <p id="steps-help" class="mt-1.5 text-[10px] leading-tight text-zinc-500">網站讀不到手機計步，請輸入手機「健康」App 的步數</p>
+    </form>
+  </section>
+
+  {# 今日課表（健身教練） #}
+  <section class="rounded-3xl bg-gradient-to-br from-lime-400/15 to-zinc-900 p-5 ring-1 ring-lime-400/30" aria-labelledby="today-plan">
+    <p class="text-xs text-lime-300">今天（週{{ today_plan.label }}）的課表</p>
+    <h2 id="today-plan" class="mt-1 text-xl font-bold">{{ today_plan.title }}</h2>
+    <p class="mt-2 text-sm leading-relaxed text-zinc-300">{{ today_plan.moves }}</p>
+    {% if today_plan.items %}
+      <ul class="mt-3 space-y-1.5 text-sm">
+        {% for i in today_plan.items %}
+          <li class="flex justify-between rounded-xl bg-zinc-950/40 px-3 py-2"><span>{{ i.name }} {{ i.minutes }} 分鐘</span><span class="text-zinc-400">約 {{ i.kcal }} kcal</span></li>
+        {% endfor %}
+      </ul>
+      {% if training_done %}
+        <p class="mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl bg-zinc-800 text-sm font-semibold text-lime-400">{% icon "check" "size-5" %}今天的課表已完成</p>
+      {% else %}
+        <form method="post" class="mt-3">
+          {% csrf_token %}<input type="hidden" name="action" value="plan">
+          <button class="tap flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-lime-400 font-semibold text-zinc-950">
+            {% icon "check" "size-5" %}完成並記錄（+{{ today_plan.kcal }} kcal）
+          </button>
+        </form>
+      {% endif %}
+    {% endif %}
+  </section>
+
+  {# 記錄其他運動 #}
+  <form method="post" class="card space-y-3 p-4" aria-labelledby="log-title" id="log-form" data-weight="{{ weight }}">
+    {% csrf_token %}<input type="hidden" name="action" value="log">
+    <h2 id="log-title" class="font-semibold">記錄運動</h2>
+    <fieldset>
+      <legend class="sr-only">運動種類</legend>
+      <div class="grid grid-cols-3 gap-2">
+        {% for key, ex in exercises.items %}
+          <label class="tap">
+            <input type="radio" name="kind" value="{{ key }}" data-met="{{ ex.met }}" class="peer sr-only" {% if forloop.first %}checked{% endif %}>
+            <span class="flex h-14 flex-col items-center justify-center rounded-xl bg-zinc-800 text-xs peer-checked:bg-lime-400 peer-checked:font-semibold peer-checked:text-zinc-950 peer-focus-visible:ring-2 peer-focus-visible:ring-lime-300">
+              <span class="text-lg leading-none" aria-hidden="true">{{ ex.emoji }}</span>{{ ex.name }}
+            </span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="mb-1.5 text-sm text-zinc-400">時間（分鐘）</legend>
+      <div class="grid grid-cols-6 gap-1.5">
+        {% for m in minutes_options %}
+          <label class="tap">
+            <input type="radio" name="minutes" value="{{ m }}" class="peer sr-only" {% if m == 30 %}checked{% endif %}>
+            <span class="flex h-11 items-center justify-center rounded-xl bg-zinc-800 text-sm peer-checked:bg-lime-400 peer-checked:font-semibold peer-checked:text-zinc-950 peer-focus-visible:ring-2 peer-focus-visible:ring-lime-300">{{ m }}</span>
+          </label>
+        {% endfor %}
+        <input name="custom_minutes" type="number" inputmode="numeric" min="1" max="300" placeholder="自訂" aria-label="自訂分鐘數"
+               class="h-11 w-full rounded-xl bg-zinc-800 px-1 text-center text-sm outline-none ring-1 ring-transparent focus:ring-lime-400">
+      </div>
+    </fieldset>
+    <button class="tap flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-lime-400 font-semibold text-zinc-950">
+      {% icon "plus" "size-5" %}記錄（約 <span id="kcal-preview">—</span> kcal）
+    </button>
+  </form>
+
+  {# 今日運動紀錄 #}
+  {% if workouts %}
+    <section class="card p-4" aria-labelledby="done-title">
+      <h2 id="done-title" class="font-semibold">今天的運動</h2>
+      <ul class="mt-1 divide-y divide-white/5">
+        {% for w in workouts %}
+          <li class="flex items-center gap-3 py-2">
+            <span class="min-w-0 flex-1">{{ w.name }} {{ w.minutes }} 分鐘{% if w.from_plan %} <span class="text-xs text-lime-400">課表</span>{% endif %}</span>
+            <span class="text-sm text-zinc-300">{{ w.kcal }} kcal</span>
+            <form method="post">
+              {% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="workout" value="{{ w.id }}">
+              <button class="tap grid size-11 place-items-center rounded-full text-zinc-500" aria-label="刪除 {{ w.name }}">{% icon "x" "size-5" %}</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {# 本週課表 #}
+  <details class="card group p-4">
+    <summary class="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+      <span class="font-semibold">本週課表</span><span class="text-zinc-500 transition group-open:rotate-90" aria-hidden="true">›</span>
+    </summary>
+    <ol class="mt-3 space-y-2">
+      {% for day in week.days %}
+        <li class="rounded-2xl p-3 {% if day.weekday == today_plan.weekday %}bg-lime-400/10 ring-1 ring-lime-400/40{% else %}bg-zinc-800/50{% endif %}">
+          <div class="flex items-baseline justify-between">
+            <p class="font-medium">週{{ day.label }} · {{ day.title }}</p>
+            <p class="text-xs text-zinc-400">{% if day.minutes %}{{ day.minutes }} 分鐘 · 約 {{ day.kcal }} kcal{% else %}休息{% endif %}</p>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">{{ day.moves }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  </details>
+
+  <p class="rounded-2xl bg-zinc-900 p-4 text-sm leading-relaxed text-zinc-300 ring-1 ring-white/5">💡 {{ week.tip }}</p>
+  <p class="text-center text-[11px] text-zinc-500">消耗熱量以 MET × 體重 × 時間估算，僅供參考。身體不適時請停止運動。</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // 依選擇的運動與時間即時估算消耗熱量（與伺服器相同公式）
+  (() => {
+    const form = document.getElementById("log-form");
+    const weight = Number(form.dataset.weight);
+    const out = document.getElementById("kcal-preview");
+    function update() {
+      const kind = form.querySelector('[name="kind"]:checked');
+      const custom = Number(form.querySelector('[name="custom_minutes"]').value);
+      const preset = form.querySelector('[name="minutes"]:checked');
+      const minutes = custom > 0 ? custom : Number(preset?.value || 0);
+      out.textContent = kind && minutes ? Math.round(Number(kind.dataset.met) * weight * minutes / 60) : "—";
+    }
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    update();
+  })();
+</script>
+{% endblock %}

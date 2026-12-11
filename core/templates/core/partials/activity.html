@@ -1,0 +1,25 @@
+{% load ui %}
+<section id="activity" class="grid grid-cols-2 gap-3" aria-label="今日活動">
+  <div class="card p-4">
+    <div class="flex items-center gap-2 text-xs text-zinc-400">{% icon "footprints" "size-4 text-lime-400" %}今日步數</div>
+    <p class="mt-2 text-2xl font-bold">{{ state.steps|floatformat:"g" }}</p>
+    <p class="text-xs text-zinc-500">/ {{ state.step_goal|floatformat:"g" }}</p>
+    <div class="mt-3 h-2 overflow-hidden rounded-full bg-zinc-800"><div class="h-full rounded-full bg-lime-400 transition-all" style="width: {{ steps_pct }}%"></div></div>
+  </div>
+  <div class="card p-4">
+    <div class="flex items-center gap-2 text-xs text-zinc-400">{% icon "flame" "size-4 text-orange-400" %}運動消耗</div>
+    <p class="mt-2 text-2xl font-bold">{{ state.active_kcal }} <span class="text-sm font-normal text-zinc-400">kcal</span></p>
+    <p class="text-xs text-zinc-500">目標 400</p>
+    <div class="mt-3 h-2 overflow-hidden rounded-full bg-zinc-800"><div class="h-full rounded-full bg-orange-400 transition-all" style="width: {{ burn_pct }}%"></div></div>
+  </div>
+  <div class="card col-span-2 flex items-center gap-4 p-4">
+    <div class="grid size-12 shrink-0 place-items-center rounded-2xl bg-sky-400/15 text-sky-400">{% icon "droplet" %}</div>
+    <div class="flex-1">
+      <p class="text-xs text-zinc-400">今日飲水</p>
+      <p class="font-bold">{{ state.water_ml|floatformat:"g" }} <span class="text-sm font-normal text-zinc-400">/ {{ state.water_goal|floatformat:"g" }} ml</span></p>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-zinc-800"><div class="h-full rounded-full bg-sky-400 transition-all" style="width: {{ water_pct }}%"></div></div>
+    </div>
+    {% if water_pct >= 100 %}<span class="text-xs font-semibold text-lime-400">已達標 ✓</span>{% endif %}
+  </div>
+</section>
+{% include "core/partials/toast.html" %}

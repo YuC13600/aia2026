@@ -1,0 +1,21 @@
+{% load ui %}
+{# 方案選擇表單；選好後替換成 plan_chosen #}
+        <form hx-post="{% url 'core:coach_plan' %}" hx-target="#plan-result" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            {% for plan in plans %}
+              <label class="tap block">
+                <input type="radio" name="plan" value="{{ plan.id }}" class="peer sr-only" {% if forloop.first %}checked{% endif %}>
+                <div class="card h-full p-4 peer-checked:bg-lime-400/10 peer-checked:ring-2 peer-checked:ring-lime-400">
+                  <div class="text-3xl" aria-hidden="true">{{ plan.emoji }}</div>
+                  <p class="mt-2 text-sm font-semibold">{{ plan.title }}</p>
+                  <p class="mt-1 inline-block rounded-full bg-lime-400/15 px-2 py-0.5 text-[11px] text-lime-300">{{ plan.saving }}</p>
+                  <ul class="mt-2 space-y-1 text-xs text-zinc-400">
+                    {% for p in plan.points %}<li class="flex items-center gap-1">{% icon "check" "size-3.5 text-lime-400" %}{{ p }}</li>{% endfor %}
+                  </ul>
+                </div>
+              </label>
+            {% endfor %}
+          </div>
+          <button class="tap h-12 w-full rounded-2xl bg-lime-400 font-semibold text-zinc-950">我要挑戰 💪</button>
+        </form>
+{% if toast %}{% include "core/partials/toast.html" %}{% endif %}

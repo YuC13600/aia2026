@@ -1,0 +1,7 @@
+{# 單一表單欄位：標籤、輸入框、說明與錯誤訊息 #}
+<div>
+  <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm text-zinc-300">{{ field.label }}{% if field.field.required %}<span class="text-rose-400" aria-hidden="true"> *</span>{% endif %}</label>
+  {{ field }}
+  {% if field.help_text %}<div class="mt-1 space-y-0.5 text-xs text-zinc-500">{{ field.help_text|safe }}</div>{% endif %}
+  {% for error in field.errors %}<p class="mt-1 text-xs text-rose-400" role="alert">{{ error }}</p>{% endfor %}
+</div>

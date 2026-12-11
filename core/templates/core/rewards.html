@@ -1,0 +1,94 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}我的獎勵｜DAKA{% endblock %}
+
+{% block header %}
+  <a href="{% url 'core:quests' %}" class="mb-1 inline-flex h-9 items-center text-sm text-zinc-400">‹ 任務與商城</a>
+  <h1 class="text-2xl font-bold">我的獎勵</h1>
+  <p class="text-sm text-zinc-400">用金幣兌換的食譜與菜單</p>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  {# 專屬客製菜單 #}
+  <section id="plan" class="space-y-3" aria-labelledby="plan-title">
+    <h2 id="plan-title" class="flex items-center gap-2 font-semibold"><span aria-hidden="true">📋</span>專屬客製菜單</h2>
+    {% if plan_credits %}
+      <form method="post" class="card space-y-3 p-4">
+        {% csrf_token %}<input type="hidden" name="action" value="generate">
+        <p class="text-sm text-zinc-300">你有 {{ plan_credits }} 次兌換可以使用。{% if ai_enabled %}AI 會依你的個人資料與每日目標，規劃接下來 7 天的菜單。{% else %}訪客模式會產生範例菜單；註冊會員可由 AI 依你的資料規劃。{% endif %}</p>
+        <button class="tap flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-lime-400 font-semibold text-zinc-950" onclick="this.querySelector('span').textContent='規劃中，約需 1 分鐘，請不要關閉頁面…'">
+          {% icon "sparkles" "size-5" %}<span>產生我的 7 天菜單</span>
+        </button>
+      </form>
+    {% endif %}
+    {% if plan %}
+      <p class="text-xs text-zinc-500">{{ plan.created_at|date:"n月j日" }} 產生 · 每日目標 {{ plan.calorie_goal }} kcal{% if plan.source == "demo" %} · 範例菜單{% endif %}</p>
+      {% for day in plan.days %}
+        <details class="card group p-4" {% if forloop.first %}open{% endif %}>
+          <summary class="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+            <span class="font-semibold">第 {{ day.day }} 天</span>
+            <span class="flex items-center gap-2 text-sm text-zinc-400">{{ day.kcal }} kcal<span class="transition group-open:rotate-90" aria-hidden="true">›</span></span>
+          </summary>
+          <ul class="mt-2 divide-y divide-white/5">
+            {% for m in day.meals %}
+              <li class="flex items-center gap-3 py-2">
+                <span class="w-10 shrink-0 text-xs text-zinc-500">{{ slots|get_item:m.slot }}</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-sm">{{ m.name }}</span><span class="block truncate text-xs text-zinc-500">{{ m.desc }}</span></span>
+                <span class="shrink-0 text-sm text-zinc-300">{{ m.kcal }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <form method="post" class="mt-3 flex gap-2">
+            {% csrf_token %}<input type="hidden" name="action" value="plan_day"><input type="hidden" name="plan" value="{{ plan.id }}"><input type="hidden" name="day" value="{{ forloop.counter0 }}">
+            <select name="d" class="h-11 min-w-0 flex-1 rounded-xl bg-zinc-800 px-3 text-sm outline-none" aria-label="加入到哪一天">
+              {% for value, label in plan_dates %}<option value="{{ value }}" {% if forloop.counter0 == day.day|add:-1 %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+            <button class="tap h-11 shrink-0 rounded-xl bg-lime-400 px-4 text-sm font-semibold text-zinc-950">加入菜單計畫</button>
+          </form>
+        </details>
+      {% endfor %}
+    {% elif not plan_credits %}
+      <div class="card p-4 text-sm text-zinc-400">
+        到<a href="{% url 'core:quests' %}" class="text-lime-400 underline underline-offset-2">獎勵商城</a>用 {{ shop.custom_plan.price }} 金幣兌換，就能得到依你的目標規劃的 7 天菜單。
+      </div>
+    {% endif %}
+  </section>
+
+  {# 主廚健康食譜 #}
+  <section class="space-y-3" aria-labelledby="recipe-title">
+    <h2 id="recipe-title" class="flex items-center gap-2 font-semibold"><span aria-hidden="true">👨‍🍳</span>主廚健康食譜</h2>
+    {% if has_recipes %}
+      {% for r in recipes %}
+        <details class="card group p-4">
+          <summary class="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
+            <span class="min-w-0 flex-1"><span class="block font-medium">{{ r.name }}</span><span class="block text-xs text-zinc-500">{{ r.desc }} · {{ r.minutes }} 分鐘</span></span>
+            <span class="shrink-0 text-sm text-zinc-300">{{ r.kcal }} kcal</span>
+            <span class="text-zinc-500 transition group-open:rotate-90" aria-hidden="true">›</span>
+          </summary>
+          <div class="mt-3 space-y-3 text-sm">
+            <p class="text-xs text-zinc-400">蛋白質 {{ r.protein }}g · 碳水 {{ r.carbs }}g · 脂肪 {{ r.fat }}g（一人份）</p>
+            <div><p class="mb-1 font-semibold text-zinc-300">材料</p><ul class="list-disc space-y-0.5 pl-5 text-zinc-300">{% for i in r.ingredients %}<li>{{ i }}</li>{% endfor %}</ul></div>
+            <div><p class="mb-1 font-semibold text-zinc-300">做法</p><ol class="list-decimal space-y-0.5 pl-5 text-zinc-300">{% for s in r.steps %}<li>{{ s }}</li>{% endfor %}</ol></div>
+            <form method="post" class="grid grid-cols-[1fr_auto_auto] gap-2">
+              {% csrf_token %}<input type="hidden" name="action" value="recipe"><input type="hidden" name="recipe" value="{{ r.key }}">
+              <select name="d" class="h-11 min-w-0 rounded-xl bg-zinc-800 px-3 text-sm outline-none" aria-label="加入到哪一天">
+                {% for value, label in plan_dates %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+              </select>
+              <select name="slot" class="h-11 rounded-xl bg-zinc-800 px-3 text-sm outline-none" aria-label="餐別">
+                {% for value, label in slots.items %}<option value="{{ value }}" {% if value == default_slot %}selected{% endif %}>{{ label }}</option>{% endfor %}
+              </select>
+              <button class="tap h-11 rounded-xl bg-lime-400 px-3 text-sm font-semibold text-zinc-950">加入</button>
+            </form>
+          </div>
+        </details>
+      {% endfor %}
+    {% else %}
+      <div class="card p-4 text-sm text-zinc-400">
+        到<a href="{% url 'core:quests' %}" class="text-lime-400 underline underline-offset-2">獎勵商城</a>用 {{ shop.chef_recipe.price }} 金幣兌換，解鎖 10 道低卡私房菜，並可一鍵加入菜單計畫。
+        <ul class="mt-3 space-y-1 text-zinc-500">{% for r in recipes|slice:":3" %}<li>🔒 {{ r.name }}（{{ r.kcal }} kcal）</li>{% endfor %}<li>…還有 7 道</li></ul>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

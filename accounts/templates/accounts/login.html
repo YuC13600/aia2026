@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block title %}登入｜DAKA{% endblock %}
+{% block header %}
+  <h1 class="text-2xl font-bold">登入</h1>
+  <p class="text-sm text-zinc-400">歡迎回來，繼續你的挑戰</p>
+{% endblock %}
+{% block content %}
+<form method="post" class="card space-y-4 p-5">
+  {% csrf_token %}
+  {% include "accounts/_form_errors.html" %}
+  {% for field in form %}{% include "accounts/_field.html" %}{% endfor %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="tap h-12 w-full rounded-2xl bg-lime-400 font-semibold text-zinc-950">登入</button>
+</form>
+<p class="mt-3 text-right text-sm"><a href="{% url 'accounts:reset_request' %}" class="inline-flex h-11 items-center text-zinc-400">忘記密碼？</a></p>
+<div class="mt-4 space-y-2 text-center text-sm">
+  <p class="text-zinc-400">還沒有帳號？<a href="{% url 'accounts:signup' %}" class="font-semibold text-lime-400">註冊</a></p>
+  <form method="post" action="{% url 'accounts:guest_start' %}">
+    {% csrf_token %}
+    <button class="h-11 text-zinc-500 underline underline-offset-4">先以訪客身分試用</button>
+  </form>
+</div>
+{% endblock %}

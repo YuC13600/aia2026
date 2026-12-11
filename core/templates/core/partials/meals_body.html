@@ -1,0 +1,144 @@
+{% load ui %}
+<div id="meals-body" class="space-y-4">
+  {# 熱量與三大營養素 #}
+  <section class="card flex items-center gap-5 p-5" aria-label="今日營養摘要">
+    <div class="relative size-24 shrink-0">
+      <svg viewBox="0 0 36 36" class="size-24 -rotate-90" aria-hidden="true">
+        <circle cx="18" cy="18" r="15.5" fill="none" class="stroke-zinc-800" stroke-width="3.5"/>
+        <circle cx="18" cy="18" r="15.5" fill="none" class="{% if summary.over %}stroke-rose-500{% else %}stroke-lime-400{% endif %}" stroke-width="3.5"
+                stroke-linecap="round" pathLength="100" stroke-dasharray="{{ summary.pct }} 100"/>
+      </svg>
+      <div class="absolute inset-0 grid place-items-center text-center">
+        <div><p class="text-lg font-bold leading-none">{{ summary.kcal|floatformat:"g" }}</p><p class="mt-1 text-[10px] text-zinc-400">/ {{ summary.goal|floatformat:"g" }} kcal</p></div>
+      </div>
+    </div>
+    <dl class="flex-1 space-y-2.5">
+      {% for m in summary.macros %}
+        <div>
+          <div class="flex justify-between text-xs"><dt class="text-zinc-300">{{ m.label }}{% if m.key == "carbs" and summary.cycle_relaxed %} <span class="text-pink-300">🌸+20%</span>{% endif %}</dt><dd class="text-zinc-400">{{ m.value }} / {{ m.goal }} g</dd></div>
+          <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-zinc-800"><div class="h-full rounded-full {{ m.color }}" style="width: {{ m.pct }}%"></div></div>
+        </div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  {% if planned_kcal %}
+    <p class="flex items-center gap-2 rounded-2xl bg-sky-400/10 px-4 py-3 text-sm text-sky-200 ring-1 ring-sky-400/30">
+      {% icon "calendar" "size-5 shrink-0 text-sky-300" %}
+      <span>計畫中的餐點 {{ planned_kcal }} kcal{% if not is_future %}，全部吃完會是 {{ summary.kcal|add:planned_kcal }} / {{ summary.goal }} kcal{% endif %}</span>
+    </p>
+  {% endif %}
+
+  {# 各餐紀錄：點一下餐點可以調整份量、標記已吃或刪除 #}
+  {% for g in groups %}
+    <section class="card p-4" aria-labelledby="slot-{{ g.slot }}">
+      <div class="flex items-center justify-between">
+        <h2 id="slot-{{ g.slot }}" class="font-semibold">{{ g.label }}</h2>
+        <div class="flex items-center gap-1">
+          {% if g.kcal %}<span class="text-sm text-zinc-400">{{ g.kcal }} kcal</span>{% endif %}
+          <a href="{% url 'core:meal_add' %}?d={{ day|date:'Y-m-d' }}&slot={{ g.slot }}" class="tap flex h-11 items-center gap-1 rounded-full px-3 text-sm font-medium text-lime-400" aria-label="新增{{ g.label }}">
+            {% icon "plus" "size-4" %}新增
+          </a>
+        </div>
+      </div>
+      {% if g.items %}
+        <ul class="mt-1 divide-y divide-white/5">
+          {% for m in g.items %}
+            <li>
+              <details class="group">
+                <summary class="flex cursor-pointer list-none items-center gap-3 py-2.5 [&::-webkit-details-marker]:hidden">
+                  <div class="min-w-0 flex-1">
+                    <p class="flex items-center gap-1.5 truncate font-medium {% if m.planned %}text-zinc-300{% endif %}">
+                      {% if m.planned %}<span class="shrink-0 rounded-full border border-dashed border-sky-400/60 px-1.5 text-[10px] font-normal text-sky-300">計畫</span>{% endif %}
+                      <span class="truncate">{{ m.name }}</span>
+                    </p>
+                    <p class="truncate text-xs text-zinc-500">{% if m.portion != 1 %}{{ portions|get_item:m.portion }} 份 · {% endif %}{{ m.desc }}</p>
+                  </div>
+                  <span class="shrink-0 text-sm {% if m.planned %}text-zinc-500{% else %}text-zinc-300{% endif %}">{{ m.kcal }}</span>
+                  <span class="grid size-8 shrink-0 place-items-center text-zinc-500 transition group-open:rotate-90" aria-hidden="true">›</span>
+                </summary>
+                <div class="mb-3 space-y-3 rounded-2xl bg-zinc-800/50 p-3">
+                  <p class="text-xs text-zinc-400">蛋白質 {{ m.protein }}g · 碳水 {{ m.carbs }}g · 脂肪 {{ m.fat }}g{% if m.grams %} · 約 {{ m.grams }} g{% endif %}</p>
+                  <div>
+                    <p class="mb-1.5 text-xs text-zinc-400">份量</p>
+                    <div class="grid grid-cols-6 gap-1.5" role="group" aria-label="調整 {{ m.name }} 的份量">
+                      {% for value, label in portions.items %}
+                        <button type="button" hx-post="{% url 'core:meal_portion' m.id %}" hx-vals='{"portion": "{{ value }}"}' hx-target="#meals-body" hx-swap="outerHTML"
+                                class="tap h-11 rounded-xl text-sm {% if value == m.portion %}bg-lime-400 font-semibold text-zinc-950{% else %}bg-zinc-800 text-zinc-300{% endif %}"
+                                {% if value == m.portion %}aria-pressed="true"{% endif %}>{{ label }}</button>
+                      {% endfor %}
+                    </div>
+                  </div>
+                  {% if ai_enabled %}
+                    <div id="swap-{{ m.id }}">
+                      <button type="button" hx-post="{% url 'core:meal_swap_ai' m.id %}" hx-target="#swap-{{ m.id }}" hx-swap="innerHTML"
+                              class="tap flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-lime-400/10 text-sm font-medium text-lime-300 ring-1 ring-lime-400/30">
+                        <span class="hide-on-request flex items-center gap-1.5">{% icon "sparkles" "size-4" %}AI 建議更健康的替代</span>
+                        <span class="htmx-indicator items-center gap-2"><span class="size-4 animate-spin rounded-full border-2 border-lime-300 border-t-transparent"></span>思考中…</span>
+                      </button>
+                    </div>
+                  {% endif %}
+                  <div class="flex gap-2">
+                    {% if m.planned and can_eat %}
+                      <button type="button" hx-post="{% url 'core:meal_eat' m.id %}" hx-target="#meals-body" hx-swap="outerHTML"
+                              class="tap flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-lime-400 text-sm font-semibold text-zinc-950">
+                        {% icon "check" "size-4" %}吃了
+                      </button>
+                    {% endif %}
+                    <button type="button" hx-post="{% url 'core:delete_meal' m.id %}" hx-target="#meals-body" hx-swap="outerHTML"
+                            class="tap flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-zinc-800 text-sm text-rose-400" aria-label="刪除 {{ m.name }}">
+                      {% icon "x" "size-4" %}刪除
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </li>
+          {% endfor %}
+        </ul>
+      {% elif is_today %}
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          <a href="{% url 'core:scan' %}" class="tap flex h-12 items-center justify-center gap-2 rounded-2xl border border-dashed border-zinc-700 text-sm text-zinc-400">
+            {% icon "camera" "size-5" %}拍照記錄
+          </a>
+          <a href="{% url 'core:meal_add' %}?d={{ day|date:'Y-m-d' }}&slot={{ g.slot }}" class="tap flex h-12 items-center justify-center gap-2 rounded-2xl border border-dashed border-zinc-700 text-sm text-zinc-400">
+            {% icon "pencil" "size-5" %}手動新增
+          </a>
+        </div>
+      {% elif is_future %}
+        <p class="mt-1 text-sm text-zinc-600">還沒有計畫</p>
+      {% else %}
+        <p class="mt-1 text-sm text-zinc-600">沒有紀錄</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+
+  {# AI 智慧替換 #}
+  {% if swap %}
+    <section class="rounded-3xl bg-lime-400/10 p-4 ring-1 ring-lime-400/30" aria-labelledby="swap-title">
+      <div class="flex items-center gap-2">
+        {% icon "sparkles" "size-5 text-lime-400" %}
+        <h2 id="swap-title" class="font-semibold">AI 智慧替換</h2>
+        <span class="rounded-full bg-lime-400 px-2 py-0.5 text-[10px] font-bold text-zinc-950">Beta</span>
+      </div>
+      <p class="mt-1 text-xs text-zinc-400">依你的目標，推薦更健康的選擇</p>
+      <div class="mt-3 flex items-center gap-2">
+        <div class="flex-1 rounded-2xl bg-zinc-900 p-3">
+          <p class="text-[10px] text-zinc-500">你的餐點</p>
+          <p class="text-sm font-medium">{{ swap.meal.name }}</p>
+          <p class="text-xs text-rose-400">{{ swap.meal.kcal }} kcal</p>
+        </div>
+        {% icon "arrow-right" "size-5 shrink-0 text-lime-400" %}
+        <div class="flex-1 rounded-2xl bg-zinc-900 p-3 ring-1 ring-lime-400/40">
+          <p class="text-[10px] text-lime-400">AI 建議</p>
+          <p class="text-sm font-medium">{{ swap.target.name }}</p>
+          <p class="text-xs text-lime-400">{{ swap.target.kcal }} kcal</p>
+        </div>
+      </div>
+      <button type="button" hx-post="{% url 'core:swap_meal' swap.meal.id %}" hx-target="#meals-body" hx-swap="outerHTML"
+              class="tap mt-3 h-12 w-full rounded-2xl bg-lime-400 font-semibold text-zinc-950">
+        套用替換（省 {{ swap.saving }} kcal）
+      </button>
+    </section>
+  {% endif %}
+</div>
+{% include "core/partials/toast.html" %}

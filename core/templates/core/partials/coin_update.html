@@ -1,0 +1,4 @@
+{# 金幣數量的 out-of-band 更新：同時更新頁首與任務頁大數字 #}
+<span id="coin-count" hx-swap-oob="true">{{ coins }}</span>
+<span id="coin-hero" hx-swap-oob="true">{{ coins }}</span>
+{% include "core/partials/toast.html" %}

@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}DAKA｜AI 飲食與體態追蹤{% endblock %}
+{% block header %}
+  <p class="text-sm text-zinc-400">歡迎來到</p>
+  <h1 class="text-3xl font-bold text-lime-400">DAKA 🌱</h1>
+  <p class="mt-1 text-sm text-zinc-400">30 天體態挑戰：拍照記錄飲食，AI 幫你算熱量、給建議</p>
+{% endblock %}
+{% block content %}
+<div class="space-y-4">
+  <ul class="card divide-y divide-white/5 px-4">
+    <li class="flex items-center gap-3 py-3.5">{% icon "camera" "size-6 shrink-0 text-lime-400" %}<p class="text-sm"><b>拍照辨識</b><br><span class="text-zinc-400">AI 估算每道菜的熱量與營養素</span></p></li>
+    <li class="flex items-center gap-3 py-3.5">{% icon "bot" "size-6 shrink-0 text-lime-400" %}<p class="text-sm"><b>AI 營養師</b><br><span class="text-zinc-400">依你的紀錄給建議與補救方案</span></p></li>
+    <li class="flex items-center gap-3 py-3.5">{% icon "quest" "size-6 shrink-0 text-lime-400" %}<p class="text-sm"><b>每日任務與金幣</b><br><span class="text-zinc-400">完成任務賺金幣，連續達標獎勵加倍</span></p></li>
+  </ul>
+  <a href="{% url 'accounts:signup' %}" class="tap flex h-12 items-center justify-center rounded-2xl bg-lime-400 font-semibold text-zinc-950">註冊帳號</a>
+  <a href="{% url 'accounts:login' %}" class="tap flex h-12 items-center justify-center rounded-2xl bg-zinc-800 font-semibold">登入</a>
+  <form method="post" action="{% url 'accounts:guest_start' %}">
+    {% csrf_token %}
+    <button class="tap h-12 w-full rounded-2xl text-sm text-zinc-400 ring-1 ring-zinc-800">先以訪客試用（使用展示資料）</button>
+  </form>
+  <p class="text-center text-xs text-zinc-500">
+    使用本網站即表示同意<a href="{% url 'legal' %}" class="underline underline-offset-2">隱私權政策與使用條款</a>。AI 建議僅供參考，不能取代醫療專業意見。
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+{% block title %}忘記密碼｜DAKA{% endblock %}
+{% block header %}
+  <h1 class="text-2xl font-bold">忘記密碼</h1>
+  <p class="text-sm text-zinc-400">驗證碼會送給開發者，由開發者確認身分後告訴你</p>
+{% endblock %}
+{% block content %}
+<form method="post" class="card space-y-4 p-5">
+  {% csrf_token %}
+  {% include "accounts/_form_errors.html" %}
+  {% for field in form %}{% include "accounts/_field.html" %}{% endfor %}
+  <button class="tap h-12 w-full rounded-2xl bg-lime-400 font-semibold text-zinc-950">申請驗證碼</button>
+</form>
+<ol class="mt-4 list-decimal space-y-1 pl-5 text-xs text-zinc-500">
+  <li>送出後，開發者會收到你的帳號與驗證碼。</li>
+  <li>請聯絡開發者（例如課堂群組）證明是你本人，取得 6 位數驗證碼。</li>
+  <li>在下一頁輸入驗證碼並設定新密碼；驗證碼 30 分鐘內有效。</li>
+</ol>
+<p class="mt-4 text-center text-sm"><a href="{% url 'accounts:reset_confirm' %}" class="text-zinc-400 underline underline-offset-4">已經拿到驗證碼了</a></p>
+<p class="mt-2 text-center text-sm"><a href="{% url 'accounts:login' %}" class="text-zinc-500">‹ 返回登入</a></p>
+{% endblock %}

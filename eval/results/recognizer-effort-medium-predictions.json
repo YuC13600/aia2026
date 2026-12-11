@@ -1,0 +1,782 @@
+{
+ "model_id": "claude-opus-5-5 (effort=medium, core.recognizer)",
+ "effort": "medium",
+ "summary_usage": {
+  "calls": 20,
+  "errors": [],
+  "mean_secs": 3.76,
+  "mean_input_tokens": 1073,
+  "mean_output_tokens": 284,
+  "total_cost_usd": 0.1992
+ },
+ "predictions": [
+  {
+   "photo": "photo01",
+   "items": [
+    {
+     "name_zh": "地瓜",
+     "grams": 120,
+     "kcal": 110,
+     "protein": 2,
+     "carbs": 25,
+     "fat": 0
+    },
+    {
+     "name_zh": "炒飯",
+     "grams": 200,
+     "kcal": 330,
+     "protein": 7,
+     "carbs": 55,
+     "fat": 9
+    },
+    {
+     "name_zh": "鮪魚沙拉",
+     "grams": 130,
+     "kcal": 220,
+     "protein": 22,
+     "carbs": 4,
+     "fat": 13
+    },
+    {
+     "name_zh": "紅蘿蔔絲",
+     "grams": 80,
+     "kcal": 33,
+     "protein": 1,
+     "carbs": 8,
+     "fat": 0
+    },
+    {
+     "name_zh": "酪梨",
+     "grams": 40,
+     "kcal": 64,
+     "protein": 1,
+     "carbs": 3,
+     "fat": 6
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 4.51,
+    "input_tokens": 1073,
+    "output_tokens": 363,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo02",
+   "items": [
+    {
+     "name_zh": "菠菜沙拉",
+     "grams": 50,
+     "kcal": 45,
+     "protein": 2,
+     "carbs": 2,
+     "fat": 4
+    },
+    {
+     "name_zh": "綜合生菜沙拉",
+     "grams": 60,
+     "kcal": 55,
+     "protein": 1,
+     "carbs": 4,
+     "fat": 4
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 3.26,
+    "input_tokens": 1073,
+    "output_tokens": 180,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo03",
+   "items": [
+    {
+     "name_zh": "起司披薩",
+     "grams": 150,
+     "kcal": 400,
+     "protein": 17,
+     "carbs": 48,
+     "fat": 15
+    },
+    {
+     "name_zh": "墨西哥軟夾餅",
+     "grams": 100,
+     "kcal": 210,
+     "protein": 10,
+     "carbs": 20,
+     "fat": 10
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 4.25,
+    "input_tokens": 1073,
+    "output_tokens": 361,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo04",
+   "items": [
+    {
+     "name_zh": "奶油醬烤雞胸",
+     "grams": 200,
+     "kcal": 360,
+     "protein": 48,
+     "carbs": 6,
+     "fat": 16
+    },
+    {
+     "name_zh": "芝麻葉沙拉",
+     "grams": 80,
+     "kcal": 60,
+     "protein": 2,
+     "carbs": 4,
+     "fat": 4
+    },
+    {
+     "name_zh": "筆管麵",
+     "grams": 80,
+     "kcal": 140,
+     "protein": 5,
+     "carbs": 26,
+     "fat": 2
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 3.67,
+    "input_tokens": 1073,
+    "output_tokens": 228,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo05",
+   "items": [
+    {
+     "name_zh": "杏仁果",
+     "grams": 30,
+     "kcal": 174,
+     "protein": 6,
+     "carbs": 6,
+     "fat": 15
+    },
+    {
+     "name_zh": "燙青花菜",
+     "grams": 70,
+     "kcal": 24,
+     "protein": 2,
+     "carbs": 5,
+     "fat": 0
+    },
+    {
+     "name_zh": "橘子",
+     "grams": 70,
+     "kcal": 33,
+     "protein": 1,
+     "carbs": 8,
+     "fat": 0
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 2.76,
+    "input_tokens": 1073,
+    "output_tokens": 205,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo06",
+   "items": [
+    {
+     "name_zh": "香煎雞腿",
+     "grams": 150,
+     "kcal": 330,
+     "protein": 30,
+     "carbs": 1,
+     "fat": 23
+    },
+    {
+     "name_zh": "炒四季豆",
+     "grams": 50,
+     "kcal": 30,
+     "protein": 1,
+     "carbs": 4,
+     "fat": 2
+    },
+    {
+     "name_zh": "芝麻葉沙拉",
+     "grams": 40,
+     "kcal": 25,
+     "protein": 1,
+     "carbs": 2,
+     "fat": 2
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 2.7,
+    "input_tokens": 1073,
+    "output_tokens": 211,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo07",
+   "items": [
+    {
+     "name_zh": "清蒸魚片",
+     "grams": 60,
+     "kcal": 70,
+     "protein": 13,
+     "carbs": 0,
+     "fat": 2
+    },
+    {
+     "name_zh": "肉燥蒸肉餅",
+     "grams": 70,
+     "kcal": 150,
+     "protein": 11,
+     "carbs": 3,
+     "fat": 10
+    },
+    {
+     "name_zh": "水煮玉米",
+     "grams": 110,
+     "kcal": 105,
+     "protein": 4,
+     "carbs": 23,
+     "fat": 2
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 3.71,
+    "input_tokens": 1073,
+    "output_tokens": 226,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo08",
+   "items": [
+    {
+     "name_zh": "菠菜生菜沙拉",
+     "grams": 90,
+     "kcal": 20,
+     "protein": 2,
+     "carbs": 3,
+     "fat": 0
+    },
+    {
+     "name_zh": "油醋醬",
+     "grams": 12,
+     "kcal": 60,
+     "protein": 0,
+     "carbs": 2,
+     "fat": 6
+    },
+    {
+     "name_zh": "鳳梨塊",
+     "grams": 90,
+     "kcal": 45,
+     "protein": 0,
+     "carbs": 12,
+     "fat": 0
+    },
+    {
+     "name_zh": "草莓",
+     "grams": 35,
+     "kcal": 11,
+     "protein": 0,
+     "carbs": 3,
+     "fat": 0
+    },
+    {
+     "name_zh": "黑莓",
+     "grams": 10,
+     "kcal": 4,
+     "protein": 0,
+     "carbs": 1,
+     "fat": 0
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 4.46,
+    "input_tokens": 1073,
+    "output_tokens": 374,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo09",
+   "items": [
+    {
+     "name_zh": "炒蛋",
+     "grams": 150,
+     "kcal": 250,
+     "protein": 17,
+     "carbs": 2,
+     "fat": 19
+    },
+    {
+     "name_zh": "炒菠菜",
+     "grams": 120,
+     "kcal": 70,
+     "protein": 4,
+     "carbs": 5,
+     "fat": 5
+    },
+    {
+     "name_zh": "煙燻牛胸肉片",
+     "grams": 110,
+     "kcal": 290,
+     "protein": 28,
+     "carbs": 1,
+     "fat": 19
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 2.76,
+    "input_tokens": 1073,
+    "output_tokens": 223,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo10",
+   "items": [
+    {
+     "name_zh": "香煎雞胸肉片",
+     "grams": 150,
+     "kcal": 250,
+     "protein": 42,
+     "carbs": 2,
+     "fat": 8
+    },
+    {
+     "name_zh": "香煎魚排",
+     "grams": 100,
+     "kcal": 180,
+     "protein": 20,
+     "carbs": 4,
+     "fat": 9
+    },
+    {
+     "name_zh": "芝麻葉菠菜沙拉",
+     "grams": 80,
+     "kcal": 70,
+     "protein": 2,
+     "carbs": 3,
+     "fat": 6
+    },
+    {
+     "name_zh": "小黃瓜丁",
+     "grams": 100,
+     "kcal": 20,
+     "protein": 1,
+     "carbs": 4,
+     "fat": 0
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 4.27,
+    "input_tokens": 1073,
+    "output_tokens": 309,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo11",
+   "items": [
+    {
+     "name_zh": "炒蛋",
+     "grams": 120,
+     "kcal": 200,
+     "protein": 13,
+     "carbs": 2,
+     "fat": 15
+    },
+    {
+     "name_zh": "培根",
+     "grams": 12,
+     "kcal": 55,
+     "protein": 4,
+     "carbs": 0,
+     "fat": 4
+    },
+    {
+     "name_zh": "奇亞籽布丁",
+     "grams": 100,
+     "kcal": 150,
+     "protein": 5,
+     "carbs": 13,
+     "fat": 8
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 2.49,
+    "input_tokens": 1073,
+    "output_tokens": 209,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo12",
+   "items": [
+    {
+     "name_zh": "香煎鮭魚",
+     "grams": 70,
+     "kcal": 150,
+     "protein": 14,
+     "carbs": 1,
+     "fat": 10
+    },
+    {
+     "name_zh": "小番茄",
+     "grams": 70,
+     "kcal": 21,
+     "protein": 1,
+     "carbs": 4,
+     "fat": 0
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 2.83,
+    "input_tokens": 1073,
+    "output_tokens": 146,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo13",
+   "items": [
+    {
+     "name_zh": "煎香腸片",
+     "grams": 90,
+     "kcal": 290,
+     "protein": 13,
+     "carbs": 8,
+     "fat": 23
+    },
+    {
+     "name_zh": "葡萄",
+     "grams": 70,
+     "kcal": 48,
+     "protein": 0,
+     "carbs": 12,
+     "fat": 0
+    },
+    {
+     "name_zh": "杏仁果",
+     "grams": 60,
+     "kcal": 350,
+     "protein": 13,
+     "carbs": 13,
+     "fat": 30
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 3.31,
+    "input_tokens": 1073,
+    "output_tokens": 213,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo14",
+   "items": [
+    {
+     "name_zh": "水煮紅蘿蔔",
+     "grams": 70,
+     "kcal": 25,
+     "protein": 0,
+     "carbs": 6,
+     "fat": 0
+    },
+    {
+     "name_zh": "蘋果",
+     "grams": 180,
+     "kcal": 94,
+     "protein": 0,
+     "carbs": 25,
+     "fat": 0
+    },
+    {
+     "name_zh": "水煮玉米",
+     "grams": 100,
+     "kcal": 96,
+     "protein": 3,
+     "carbs": 21,
+     "fat": 2
+    },
+    {
+     "name_zh": "小番茄",
+     "grams": 130,
+     "kcal": 23,
+     "protein": 1,
+     "carbs": 5,
+     "fat": 0
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 5.36,
+    "input_tokens": 1073,
+    "output_tokens": 560,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo15",
+   "items": [
+    {
+     "name_zh": "香草烤魚排",
+     "grams": 100,
+     "kcal": 150,
+     "protein": 20,
+     "carbs": 2,
+     "fat": 7
+    },
+    {
+     "name_zh": "糙米雜糧飯沙拉",
+     "grams": 90,
+     "kcal": 150,
+     "protein": 5,
+     "carbs": 26,
+     "fat": 3
+    },
+    {
+     "name_zh": "芝麻葉菠菜沙拉",
+     "grams": 80,
+     "kcal": 60,
+     "protein": 2,
+     "carbs": 5,
+     "fat": 4
+    },
+    {
+     "name_zh": "水煮白花椰菜",
+     "grams": 150,
+     "kcal": 40,
+     "protein": 3,
+     "carbs": 7,
+     "fat": 0
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 4.2,
+    "input_tokens": 1073,
+    "output_tokens": 312,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo16",
+   "items": [
+    {
+     "name_zh": "菠菜沙拉",
+     "grams": 90,
+     "kcal": 45,
+     "protein": 2,
+     "carbs": 7,
+     "fat": 1
+    },
+    {
+     "name_zh": "煎豬里肌",
+     "grams": 120,
+     "kcal": 230,
+     "protein": 30,
+     "carbs": 1,
+     "fat": 11
+    },
+    {
+     "name_zh": "酥炸雞排條",
+     "grams": 30,
+     "kcal": 80,
+     "protein": 6,
+     "carbs": 5,
+     "fat": 4
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 3.07,
+    "input_tokens": 1073,
+    "output_tokens": 235,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo17",
+   "items": [
+    {
+     "name_zh": "雞胸肉丁",
+     "grams": 130,
+     "kcal": 200,
+     "protein": 40,
+     "carbs": 0,
+     "fat": 4
+    },
+    {
+     "name_zh": "鳳梨",
+     "grams": 90,
+     "kcal": 45,
+     "protein": 0,
+     "carbs": 12,
+     "fat": 0
+    },
+    {
+     "name_zh": "小番茄",
+     "grams": 60,
+     "kcal": 18,
+     "protein": 1,
+     "carbs": 4,
+     "fat": 0
+    },
+    {
+     "name_zh": "黑橄欖",
+     "grams": 25,
+     "kcal": 60,
+     "protein": 0,
+     "carbs": 2,
+     "fat": 6
+    },
+    {
+     "name_zh": "燙花椰菜",
+     "grams": 100,
+     "kcal": 35,
+     "protein": 3,
+     "carbs": 7,
+     "fat": 0
+    },
+    {
+     "name_zh": "香草烤鮭魚",
+     "grams": 80,
+     "kcal": 180,
+     "protein": 17,
+     "carbs": 1,
+     "fat": 12
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 5.03,
+    "input_tokens": 1073,
+    "output_tokens": 430,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo18",
+   "items": [
+    {
+     "name_zh": "焗烤鮭魚",
+     "grams": 110,
+     "kcal": 260,
+     "protein": 24,
+     "carbs": 2,
+     "fat": 17
+    },
+    {
+     "name_zh": "凱薩沙拉",
+     "grams": 120,
+     "kcal": 190,
+     "protein": 5,
+     "carbs": 10,
+     "fat": 15
+    },
+    {
+     "name_zh": "燙花椰菜",
+     "grams": 150,
+     "kcal": 50,
+     "protein": 4,
+     "carbs": 9,
+     "fat": 1
+    },
+    {
+     "name_zh": "綜合生菜沙拉",
+     "grams": 90,
+     "kcal": 80,
+     "protein": 2,
+     "carbs": 4,
+     "fat": 6
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 4.7,
+    "input_tokens": 1073,
+    "output_tokens": 306,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo19",
+   "items": [
+    {
+     "name_zh": "綠花椰生菜沙拉",
+     "grams": 150,
+     "kcal": 95,
+     "protein": 4,
+     "carbs": 9,
+     "fat": 6
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 2.41,
+    "input_tokens": 1073,
+    "output_tokens": 98,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "photo": "photo20",
+   "items": [
+    {
+     "name_zh": "香腸切片",
+     "grams": 60,
+     "kcal": 105,
+     "protein": 9,
+     "carbs": 2,
+     "fat": 7
+    },
+    {
+     "name_zh": "覆盆子",
+     "grams": 50,
+     "kcal": 26,
+     "protein": 1,
+     "carbs": 6,
+     "fat": 0
+    },
+    {
+     "name_zh": "烤地瓜馬鈴薯塊",
+     "grams": 100,
+     "kcal": 125,
+     "protein": 2,
+     "carbs": 22,
+     "fat": 4
+    }
+   ],
+   "error": null,
+   "usage": {
+    "secs": 5.49,
+    "input_tokens": 1073,
+    "output_tokens": 481,
+    "model": "claude-opus-5-5"
+   }
+  }
+ ]
+}

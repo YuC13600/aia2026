@@ -1,0 +1,8 @@
+{% for m in chat_msgs %}
+  {% if m.role == "user" %}
+    <div class="flex justify-end"><p class="max-w-[80%] rounded-2xl rounded-br-sm bg-lime-400 px-3.5 py-2 text-sm text-zinc-950">{{ m.text }}</p></div>
+  {% else %}
+    <div class="flex justify-start"><p class="max-w-[85%] rounded-2xl rounded-bl-sm bg-zinc-800 px-3.5 py-2 text-sm whitespace-pre-line">{{ m.text }}</p></div>
+  {% endif %}
+{% endfor %}
+{% if toast %}{% include "core/partials/toast.html" %}{% endif %}

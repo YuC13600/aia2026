@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block title %}暫時無法登入｜DAKA{% endblock %}
+{% block header %}
+  <h1 class="text-2xl font-bold">暫時無法登入</h1>
+{% endblock %}
+{% block content %}
+<div class="card space-y-3 p-5 text-sm">
+  <p>這個帳號密碼錯誤太多次，為了保護帳號安全，請 <b>15 分鐘</b>後再試。</p>
+  <p class="text-zinc-400">如果忘記密碼，可以申請驗證碼重設。</p>
+  <a href="{% url 'accounts:reset_request' %}" class="tap flex h-12 items-center justify-center rounded-2xl bg-lime-400 font-semibold text-zinc-950">忘記密碼</a>
+</div>
+{% endblock %}

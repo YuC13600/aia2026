@@ -1,0 +1,145 @@
+{% extends "core/base.html" %}
+{% load ui %}
+
+{% block title %}{% if mode == 'menu' %}菜單掃描避雷針{% else %}AI 食物辨識{% endif %}｜DAKA{% endblock %}
+
+{% block header %}
+  <h1 class="text-2xl font-bold">{% if mode == 'menu' %}菜單掃描避雷針{% else %}AI 食物辨識{% endif %}</h1>
+  <p class="text-sm text-zinc-400">{% if mode == 'menu' %}拍菜單 → 紅黃綠燈 → 推薦怎麼點{% else %}拍照 → 分析 → 記錄{% endif %}</p>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-4">
+  <nav class="grid grid-cols-2 gap-1 rounded-2xl bg-zinc-900 p-1 ring-1 ring-white/5" aria-label="辨識模式">
+    <a href="{% url 'core:scan' %}" class="tap flex h-11 items-center justify-center gap-1.5 rounded-xl text-sm {% if mode == 'food' %}bg-zinc-800 font-semibold text-lime-400{% else %}text-zinc-400{% endif %}" {% if mode == 'food' %}aria-current="page"{% endif %}>
+      {% icon "camera" "size-4" %}拍食物
+    </a>
+    <a href="{% url 'core:scan' %}?mode=menu" class="tap flex h-11 items-center justify-center gap-1.5 rounded-xl text-sm {% if mode == 'menu' %}bg-zinc-800 font-semibold text-lime-400{% else %}text-zinc-400{% endif %}" {% if mode == 'menu' %}aria-current="page"{% endif %}>
+      {% icon "menu-scan" "size-4" %}掃菜單
+    </a>
+  </nav>
+  {% if mode == 'menu' %}
+    <p class="rounded-2xl bg-zinc-900 px-4 py-3 text-sm text-zinc-300 ring-1 ring-white/5">
+      {% if budget.kcal > 0 %}今天還剩 <b class="text-lime-400">{{ budget.kcal }} kcal</b>{% else %}今天已超標 <b class="text-rose-400">{{ budget.over }} kcal</b>{% endif %}，蛋白質還差 {{ budget.protein_gap }} g。AI 會依這個額度推薦怎麼點。
+    </p>
+  {% endif %}
+  {% comment %}
+    手機上使用 <input type="file" capture> 直接開啟相機，不需要原生 App 或 HTTPS。
+    選好照片後先在瀏覽器縮小解析度（節省上傳時間與 AI 費用），再觸發 photo-ready 事件上傳分析。
+  {% endcomment %}
+  <form id="scan-form" hx-post="{{ analyze_url }}" hx-encoding="multipart/form-data"
+        hx-trigger="photo-ready" hx-target="#scan-result" hx-indicator="#scan-loading" class="space-y-3"
+        data-max-side="{{ max_side }}">
+    <div class="relative aspect-square overflow-hidden rounded-3xl bg-zinc-900 ring-1 ring-white/5">
+      <img id="scan-preview" alt="待辨識的食物照片" class="hidden size-full object-cover">
+      <div id="scan-placeholder" class="absolute inset-0 grid place-items-center p-8 text-center text-zinc-500">
+        <div>
+          <div class="mx-auto grid size-20 place-items-center rounded-full bg-zinc-800 text-lime-400">{% if mode == 'menu' %}{% icon "menu-scan" "size-9" %}{% else %}{% icon "camera" "size-9" %}{% endif %}</div>
+          {% if mode == 'menu' %}
+            <p class="mt-4 text-sm">拍下整份菜單，讓菜名清楚可讀<br>AI 會標示每道菜適不適合你</p>
+          {% else %}
+            <p class="mt-4 text-sm">把整份餐點放進畫面裡<br>AI 會辨識每道菜的熱量與營養</p>
+          {% endif %}
+        </div>
+      </div>
+      {# 四角取景框 #}
+      <div class="pointer-events-none absolute inset-5 rounded-2xl border-2 border-lime-400/40" aria-hidden="true"></div>
+      <div id="scan-loading" class="htmx-indicator absolute inset-0 flex-col items-center justify-center gap-3 bg-zinc-950/70 backdrop-blur-sm" role="status">
+        <div class="size-12 animate-spin rounded-full border-4 border-lime-400 border-t-transparent"></div>
+        <p class="text-sm font-medium text-lime-300">AI 分析中…</p>
+        <p class="text-xs text-zinc-400">可能需要一點時間，請稍候</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <label class="tap flex h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-lime-400 font-semibold text-zinc-950">
+        {% icon "camera" "size-5" %}拍照
+        <input type="file" name="photo" accept="image/*" capture="environment" class="sr-only" data-scan-input>
+      </label>
+      <label class="tap card flex h-14 cursor-pointer items-center justify-center gap-2 font-semibold">
+        {% icon "image" "size-5" %}從相簿選
+        <input type="file" name="photo" accept="image/*" class="sr-only" data-scan-input>
+      </label>
+    </div>
+  </form>
+
+  {% if not is_member %}
+    <a href="{% url 'accounts:signup' %}" class="tap flex items-center gap-3 rounded-2xl bg-sky-400/10 px-4 py-3 text-sm ring-1 ring-sky-400/30">
+      <span class="min-w-0 flex-1 text-sky-200">訪客模式會顯示範例結果；註冊會員即可用 AI 辨識你的{% if mode == 'menu' %}菜單{% else %}照片{% endif %}</span>
+      <span class="shrink-0 font-semibold text-sky-300">註冊 ›</span>
+    </a>
+  {% elif ai_enabled %}
+    <p class="text-center text-xs {% if scans_left %}text-zinc-500{% else %}text-rose-400{% endif %}">今天還可以{% if mode == 'menu' %}掃描菜單{% else %} AI 辨識{% endif %} {{ scans_left }} / {{ scan_limit }} 次</p>
+  {% endif %}
+
+  <button type="button" hx-post="{{ analyze_url }}" hx-vals='{"sample": "1"}'
+          hx-target="#scan-result" hx-indicator="#scan-loading" id="sample-btn"
+          class="tap h-12 w-full rounded-2xl text-sm text-zinc-400 ring-1 ring-zinc-800">
+    {% if mode == 'menu' %}沒有菜單在手邊？試試範例菜單{% else %}沒有食物在手邊？試試範例照片{% endif %}
+  </button>
+
+  <div id="scan-result" aria-live="polite"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (() => {
+    const form = document.getElementById("scan-form");
+    const preview = document.getElementById("scan-preview");
+    const placeholder = document.getElementById("scan-placeholder");
+    const inputs = document.querySelectorAll("[data-scan-input]");
+    const MAX_SIDE = Number(form.dataset.maxSide) || 1024;
+    const JPEG_QUALITY = 0.85;
+
+    /**
+     * 把照片縮到長邊 MAX_SIDE 並轉成 JPEG；已經夠小或瀏覽器無法解碼（例如部分瀏覽器的 HEIC）時回傳 null，
+     * 改傳原檔，由伺服器縮圖。createImageBitmap 會依 EXIF 方向轉正。
+     */
+    async function shrink(file) {
+      try {
+        const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+        const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+        if (scale === 1 && file.type === "image/jpeg") { bitmap.close(); return null; }
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+        canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", JPEG_QUALITY));
+        if (!blob || blob.size >= file.size) return null;
+        return new File([blob], "photo.jpg", { type: "image/jpeg" });
+      } catch (err) {
+        console.warn("無法在瀏覽器縮圖，改傳原檔", err);
+        return null;
+      }
+    }
+
+    inputs.forEach((input) => {
+      input.addEventListener("change", async () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        // 清掉另一個 input，避免兩張照片一起上傳
+        inputs.forEach((other) => { if (other !== input) other.value = ""; });
+        // 本機預覽，不必等伺服器回應
+        if (preview.src) URL.revokeObjectURL(preview.src);
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+
+        const small = await shrink(file);
+        if (small) {
+          const dt = new DataTransfer();
+          dt.items.add(small);
+          input.files = dt.files;  // 替換成縮小後的檔案（不會再觸發 change）
+        }
+        htmx.trigger(form, "photo-ready");
+      });
+    });
+    document.getElementById("sample-btn").addEventListener("click", () => {
+      preview.classList.add("hidden");
+      placeholder.classList.remove("hidden");
+    });
+  })();
+</script>
+{% endblock %}

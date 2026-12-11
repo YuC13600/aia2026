@@ -1,0 +1,59 @@
+{% extends "core/base.html" %}
+{% block title %}隱私權政策與使用條款｜DAKA{% endblock %}
+{% block header %}
+  <h1 class="text-2xl font-bold">隱私權政策與使用條款</h1>
+  <p class="text-sm text-zinc-400">最後更新：2026 年 12 月</p>
+{% endblock %}
+{% block content %}
+<article class="card space-y-5 p-5 text-sm leading-relaxed text-zinc-300 [&_h2]:mb-1.5 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-zinc-100 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
+  <section>
+    <h2>關於本網站</h2>
+    <p>「DAKA」（30 天體態挑戰）是「人工智慧及其應用」課程的學生專題作品，非商業服務，不保證持續營運，也不提供任何服務水準保證。</p>
+  </section>
+  <section>
+    <h2>我們收集的資料</h2>
+    <ul>
+      <li>帳號：帳號名稱與加密後的密碼。</li>
+      <li>個人資料：暱稱、性別、出生年、身高、體重、目標體重、活動量，用來計算每日熱量目標。</li>
+      <li>使用紀錄：飲食、喝水、運動、任務、金幣、兌換，以及與 AI 營養師的對話內容。</li>
+      <li>技術資料：登入與申請重設密碼時的 IP 位址，用於防止濫用。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>第三方服務</h2>
+    <ul>
+      <li><b>Anthropic（Claude AI）</b>：會員使用拍照辨識時，照片會傳送到 Anthropic 的 Claude API 分析；使用 AI 營養師時，你的個人資料、當日紀錄與對話內容會傳送給 Claude 以產生回覆。本網站不保存你上傳的照片。</li>
+      <li><b>Discord</b>：申請重設密碼時，你的帳號名稱、驗證碼與 IP 位址會傳送到開發者的 Discord 頻道，供開發者確認身分。發生系統錯誤時，錯誤摘要（不含個人資料）也會傳送到該頻道。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>資料保存與刪除</h2>
+    <ul>
+      <li>訪客資料只綁定在你的瀏覽器，7 天未使用會自動刪除。</li>
+      <li>會員可以隨時在「我的」頁面刪除帳號，所有資料會一併永久刪除。</li>
+      <li>我們不會出售或出租你的資料，也不會用於廣告。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>AI 建議與健康免責聲明</h2>
+    <ul>
+      <li>AI 估算的熱量與營養素可能有明顯誤差（我們的測試中平均誤差約三成），僅供參考。</li>
+      <li>AI 營養師的回覆不是醫療建議，不能取代醫師、營養師等專業人員的診斷或指導。</li>
+      <li>如果你有慢性疾病、懷孕或哺乳、正在服藥、有飲食疾患病史，或身體出現不適，請先諮詢專業人員，不要只依照本網站的建議調整飲食或運動。</li>
+      <li>未滿 18 歲的使用者，請在家長或監護人同意下使用。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>使用規範</h2>
+    <ul>
+      <li>請勿上傳與飲食無關、違法或侵害他人權利的內容，也不要嘗試干擾、攻擊或大量自動化使用本網站。</li>
+      <li>金幣與獎勵沒有任何現金價值。</li>
+      <li>違反規範的帳號可能被停用或刪除。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>聯絡方式</h2>
+    <p>對本政策或你的資料有疑問，請透過課程管道聯絡本專題的開發團隊。</p>
+  </section>
+</article>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}生理期智慧調節｜DAKA{% endblock %}
+
+{% block header %}
+  <a href="{% url 'accounts:profile' %}" class="mb-1 inline-flex h-9 items-center text-sm text-zinc-400">‹ 我的</a>
+  <h1 class="text-2xl font-bold">生理期智慧調節 🌸</h1>
+  <p class="text-sm text-zinc-400">經期與經前，目標自動變得溫和一點</p>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-4">
+  {% if profile.sex != "F" %}
+    <p class="card p-4 text-sm text-zinc-300">此功能依女性生理週期調整目標，需要在<a href="{% url 'accounts:profile' %}" class="text-lime-400 underline underline-offset-2">個人資料</a>中將性別設為女性。</p>
+  {% else %}
+    {# 目前狀態 #}
+    {% if status %}
+      <section class="rounded-3xl p-5 ring-1 {% if status.relaxed %}bg-pink-400/10 ring-pink-400/30{% else %}bg-zinc-900 ring-white/5{% endif %}" aria-labelledby="phase">
+        <p class="text-xs text-zinc-400">今天是週期第 {{ status.day }} / {{ status.length }} 天</p>
+        <h2 id="phase" class="mt-1 text-2xl font-bold">{{ status.label }}</h2>
+        <p class="mt-1 text-sm text-zinc-400">預計下次經期：{{ status.next_start|date:"n月j日" }}（{{ status.days_to_next }} 天後）</p>
+        {% if status.relaxed %}
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex gap-2"><span aria-hidden="true">🍚</span>碳水上限放寬 20%：{{ carb_goal }} → {{ carb_relaxed }} g</li>
+            <li class="flex gap-2"><span aria-hidden="true">🧘</span>運動改為舒緩課表，消耗目標 {{ burn_goal }} → {{ gentle_burn_goal }} kcal</li>
+            <li class="flex gap-2"><span aria-hidden="true">🛡️</span>任務沒完成也不扣金幣，連勝不中斷</li>
+          </ul>
+        {% else %}
+          <p class="mt-4 text-sm text-zinc-300">目前是一般模式。進入經期或經前 7 天時會自動調整目標。</p>
+        {% endif %}
+      </section>
+    {% elif profile.cycle_mode %}
+      <p class="card p-4 text-sm text-zinc-300">記錄最近一次經期開始日，就能開始推算週期。</p>
+    {% endif %}
+
+    {# 記錄經期 #}
+    {% if profile.cycle_mode %}
+      <section class="card space-y-3 p-4">
+      <form method="post" class="space-y-3">
+        {% csrf_token %}<input type="hidden" name="action" value="record">
+        <label for="start" class="block font-semibold">記錄經期開始日</label>
+        <div class="flex gap-2">
+          <input id="start" name="start" type="date" value="{{ today_iso }}" max="{{ today_iso }}" class="h-11 min-w-0 flex-1 rounded-xl bg-zinc-800 px-3 text-base outline-none ring-1 ring-transparent focus:ring-lime-400">
+          <button class="tap h-11 shrink-0 rounded-xl bg-pink-400 px-4 text-sm font-semibold text-zinc-950">記錄</button>
+        </div>
+      </form>
+        {% if records %}
+          <ul class="divide-y divide-white/5 text-sm">
+            {% for r in records %}
+              <li class="flex items-center justify-between py-1">
+                <span>{{ r.start|date:"Y/n/j" }}</span>
+                <form method="post">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="record" value="{{ r.id }}">
+                  <button class="tap grid size-11 place-items-center rounded-full text-zinc-500" aria-label="刪除 {{ r.start|date:'n/j' }} 的紀錄">{% icon "x" "size-5" %}</button>
+                </form>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {# 設定 #}
+    <form method="post" class="card space-y-4 p-4">
+      {% csrf_token %}<input type="hidden" name="action" value="settings">
+      <label class="flex min-h-11 items-center justify-between gap-3">
+        <span><span class="block font-semibold">開啟智慧調節</span><span class="block text-xs text-zinc-500">只有你自己看得到這些資料</span></span>
+        <input type="checkbox" name="cycle_mode" class="size-6 accent-pink-400" {% if profile.cycle_mode %}checked{% endif %}>
+      </label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="text-sm text-zinc-400">週期天數
+          <input name="cycle_length" type="number" inputmode="numeric" min="21" max="40" value="{{ profile.cycle_length }}" class="mt-1 h-11 w-full rounded-xl bg-zinc-800 px-3 text-base text-zinc-100 outline-none ring-1 ring-transparent focus:ring-lime-400">
+        </label>
+        <label class="text-sm text-zinc-400">經期天數
+          <input name="period_length" type="number" inputmode="numeric" min="2" max="10" value="{{ profile.period_length }}" class="mt-1 h-11 w-full rounded-xl bg-zinc-800 px-3 text-base text-zinc-100 outline-none ring-1 ring-transparent focus:ring-lime-400">
+        </label>
+      </div>
+      <p class="text-xs text-zinc-500">記錄兩次以上時，會改用實際紀錄的平均週期。</p>
+      <button class="tap h-12 w-full rounded-2xl bg-lime-400 font-semibold text-zinc-950">儲存設定</button>
+    </form>
+    <p class="text-center text-[11px] text-zinc-500">週期推算僅供調整飲食與運動目標參考，不能用於避孕或醫療判斷。</p>
+  {% endif %}
+</div>
+{% endblock %}

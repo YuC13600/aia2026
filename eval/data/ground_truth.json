@@ -1,0 +1,1477 @@
+[
+ {
+  "photo": "photo01",
+  "dish_id": "dish_1568401302",
+  "kcal": 716.47937,
+  "mass": 561.0,
+  "fat": 28.946722,
+  "carbs": 69.864967,
+  "protein": 44.677963,
+  "ingredients": [
+   {
+    "name": "fried rice",
+    "grams": 118.0,
+    "kcal": 186.086
+   },
+   {
+    "name": "salt",
+    "grams": 0.425401,
+    "kcal": 0.0
+   },
+   {
+    "name": "squash",
+    "grams": 113.440193,
+    "kcal": 23.255239565
+   },
+   {
+    "name": "carrot",
+    "grams": 75.0,
+    "kcal": 30.75
+   },
+   {
+    "name": "avocado",
+    "grams": 25.0,
+    "kcal": 40.0
+   },
+   {
+    "name": "olive oil",
+    "grams": 1.134402,
+    "kcal": 10.02811368
+   },
+   {
+    "name": "tuna salad",
+    "grams": 228.0,
+    "kcal": 426.36
+   }
+  ]
+ },
+ {
+  "photo": "photo02",
+  "dish_id": "dish_1560526447",
+  "kcal": 88.592773,
+  "mass": 70.0,
+  "fat": 8.15613,
+  "carbs": 3.411251,
+  "protein": 1.750025,
+  "ingredients": [
+   {
+    "name": "salt",
+    "grams": 0.22714,
+    "kcal": 0.0
+   },
+   {
+    "name": "carrot",
+    "grams": 2.640777,
+    "kcal": 1.08271857
+   },
+   {
+    "name": "cucumbers",
+    "grams": 1.986928,
+    "kcal": 0.1986928
+   },
+   {
+    "name": "almonds",
+    "grams": 1.320388,
+    "kcal": 7.633163028
+   },
+   {
+    "name": "mustard greens",
+    "grams": 2.48366,
+    "kcal": 0.6705882
+   },
+   {
+    "name": "olive oil",
+    "grams": 7.268482,
+    "kcal": 64.25338088
+   },
+   {
+    "name": "mustard",
+    "grams": 0.45428,
+    "kcal": 0.27847364
+   },
+   {
+    "name": "parsley",
+    "grams": 0.330097,
+    "kcal": 0.122465987
+   },
+   {
+    "name": "vinegar",
+    "grams": 2.313853,
+    "kcal": 0.0
+   },
+   {
+    "name": "spinach (raw)",
+    "grams": 42.944351,
+    "kcal": 9.87720073
+   },
+   {
+    "name": "blueberries",
+    "grams": 6.601942,
+    "kcal": 3.776310824
+   },
+   {
+    "name": "garlic",
+    "grams": 0.186275,
+    "kcal": 0.27754975
+   },
+   {
+    "name": "tomatoes",
+    "grams": 1.24183,
+    "kcal": 0.4222222
+   }
+  ]
+ },
+ {
+  "photo": "photo03",
+  "dish_id": "dish_1565117429",
+  "kcal": 390.872986,
+  "mass": 147.0,
+  "fat": 13.818,
+  "carbs": 49.245003,
+  "protein": 16.464001,
+  "ingredients": [
+   {
+    "name": "cheese pizza",
+    "grams": 147.0,
+    "kcal": 390.873
+   }
+  ]
+ },
+ {
+  "photo": "photo04",
+  "dish_id": "dish_1561577947",
+  "kcal": 623.204285,
+  "mass": 424.0,
+  "fat": 33.782948,
+  "carbs": 12.882619,
+  "protein": 67.202637,
+  "ingredients": [
+   {
+    "name": "olive oil",
+    "grams": 18.375505,
+    "kcal": 162.4394642
+   },
+   {
+    "name": "basil",
+    "grams": 0.988808,
+    "kcal": 0.23731392
+   },
+   {
+    "name": "arugula",
+    "grams": 119.729271,
+    "kcal": 29.93231775
+   },
+   {
+    "name": "blueberries",
+    "grams": 8.198945,
+    "kcal": 4.68979654
+   },
+   {
+    "name": "vinegar",
+    "grams": 3.843255,
+    "kcal": 0.0
+   },
+   {
+    "name": "mustard",
+    "grams": 1.281085,
+    "kcal": 0.785305105
+   },
+   {
+    "name": "walnuts",
+    "grams": 4.099473,
+    "kcal": 26.781857109
+   },
+   {
+    "name": "white wine",
+    "grams": 0.494404,
+    "kcal": 0.40541128
+   },
+   {
+    "name": "salt",
+    "grams": 2.746267,
+    "kcal": 0.0
+   },
+   {
+    "name": "rosemary",
+    "grams": 0.618005,
+    "kcal": 0.80958655
+   },
+   {
+    "name": "oregano",
+    "grams": 0.618005,
+    "kcal": 1.6686135
+   },
+   {
+    "name": "cream",
+    "grams": 7.910462,
+    "kcal": 26.602883706
+   },
+   {
+    "name": "mushroom",
+    "grams": 9.888078,
+    "kcal": 2.17537716
+   },
+   {
+    "name": "wheat berry",
+    "grams": 19.776155,
+    "kcal": 17.99630105
+   },
+   {
+    "name": "chard",
+    "grams": 20.497362,
+    "kcal": 3.89449878
+   },
+   {
+    "name": "pepper",
+    "grams": 1.116916,
+    "kcal": 0.4467664
+   },
+   {
+    "name": "chicken",
+    "grams": 197.761566,
+    "kcal": 326.3065839
+   },
+   {
+    "name": "shallots",
+    "grams": 0.988808,
+    "kcal": 0.1977616
+   },
+   {
+    "name": "garlic",
+    "grams": 1.977615,
+    "kcal": 2.94664635
+   },
+   {
+    "name": "butter",
+    "grams": 1.977615,
+    "kcal": 14.17949955
+   },
+   {
+    "name": "lemon juice",
+    "grams": 0.494404,
+    "kcal": 0.08404868
+   },
+   {
+    "name": "thyme",
+    "grams": 0.618005,
+    "kcal": 0.62418505
+   }
+  ]
+ },
+ {
+  "photo": "photo05",
+  "dish_id": "dish_1559850338",
+  "kcal": 307.117004,
+  "mass": 130.0,
+  "fat": 23.438,
+  "carbs": 19.129,
+  "protein": 11.725,
+  "ingredients": [
+   {
+    "name": "almonds",
+    "grams": 47.0,
+    "kcal": 271.707
+   },
+   {
+    "name": "orange",
+    "grams": 53.0,
+    "kcal": 24.91
+   },
+   {
+    "name": "broccoli",
+    "grams": 30.0,
+    "kcal": 10.5
+   }
+  ]
+ },
+ {
+  "photo": "photo06",
+  "dish_id": "dish_1560456348",
+  "kcal": 210.282761,
+  "mass": 149.0,
+  "fat": 7.533189,
+  "carbs": 4.561613,
+  "protein": 29.940079,
+  "ingredients": [
+   {
+    "name": "parsley",
+    "grams": 0.460857,
+    "kcal": 0.170977947
+   },
+   {
+    "name": "pumpkin seeds",
+    "grams": 0.988235,
+    "kcal": 4.4075281
+   },
+   {
+    "name": "garlic",
+    "grams": 0.460857,
+    "kcal": 0.68667693
+   },
+   {
+    "name": "olive oil",
+    "grams": 3.819898,
+    "kcal": 33.76789832
+   },
+   {
+    "name": "thyme",
+    "grams": 0.230428,
+    "kcal": 0.23273228
+   },
+   {
+    "name": "zucchini",
+    "grams": 4.608567,
+    "kcal": 0.69128505
+   },
+   {
+    "name": "spinach (raw)",
+    "grams": 2.304284,
+    "kcal": 0.52998532
+   },
+   {
+    "name": "vinegar",
+    "grams": 0.988235,
+    "kcal": 0.0
+   },
+   {
+    "name": "pepper",
+    "grams": 0.057607,
+    "kcal": 0.0230428
+   },
+   {
+    "name": "salt",
+    "grams": 0.207861,
+    "kcal": 0.0
+   },
+   {
+    "name": "mixed greens",
+    "grams": 4.941176,
+    "kcal": 1.38352928
+   },
+   {
+    "name": "carrot",
+    "grams": 1.976471,
+    "kcal": 0.81035311
+   },
+   {
+    "name": "green beans",
+    "grams": 11.0,
+    "kcal": 3.41
+   },
+   {
+    "name": "lemon juice",
+    "grams": 0.460857,
+    "kcal": 0.07834569
+   },
+   {
+    "name": "mustard",
+    "grams": 0.154412,
+    "kcal": 0.094654556
+   },
+   {
+    "name": "arugula",
+    "grams": 7.411765,
+    "kcal": 1.85294125
+   },
+   {
+    "name": "rosemary",
+    "grams": 0.230428,
+    "kcal": 0.30186068
+   },
+   {
+    "name": "wheat berry",
+    "grams": 9.217134,
+    "kcal": 8.38759194
+   },
+   {
+    "name": "squash",
+    "grams": 4.608567,
+    "kcal": 0.944756235
+   },
+   {
+    "name": "chicken",
+    "grams": 92.171349,
+    "kcal": 152.08272585
+   },
+   {
+    "name": "basil",
+    "grams": 0.230428,
+    "kcal": 0.05530272
+   },
+   {
+    "name": "lettuce",
+    "grams": 2.470588,
+    "kcal": 0.3705882
+   }
+  ]
+ },
+ {
+  "photo": "photo07",
+  "dish_id": "dish_1563565354",
+  "kcal": 272.315186,
+  "mass": 193.0,
+  "fat": 15.777068,
+  "carbs": 23.045525,
+  "protein": 20.039701,
+  "ingredients": [
+   {
+    "name": "shallots",
+    "grams": 0.575186,
+    "kcal": 0.1150372
+   },
+   {
+    "name": "fish",
+    "grams": 28.759315,
+    "kcal": 25.8833835
+   },
+   {
+    "name": "corn on the cob",
+    "grams": 88.0,
+    "kcal": 93.368
+   },
+   {
+    "name": "mushroom",
+    "grams": 5.87156,
+    "kcal": 1.2917432
+   },
+   {
+    "name": "ground turkey",
+    "grams": 44.036697,
+    "kcal": 113.61467826
+   },
+   {
+    "name": "cream",
+    "grams": 1.174312,
+    "kcal": 3.949211256
+   },
+   {
+    "name": "olive oil",
+    "grams": 1.737529,
+    "kcal": 15.35975636
+   },
+   {
+    "name": "thyme",
+    "grams": 0.036697,
+    "kcal": 0.03706397
+   },
+   {
+    "name": "onions",
+    "grams": 1.46789,
+    "kcal": 0.587156
+   },
+   {
+    "name": "lemon juice",
+    "grams": 0.575186,
+    "kcal": 0.09778162
+   },
+   {
+    "name": "salt",
+    "grams": 0.218687,
+    "kcal": 0.0
+   },
+   {
+    "name": "parsley",
+    "grams": 0.287593,
+    "kcal": 0.106697003
+   },
+   {
+    "name": "carrot",
+    "grams": 0.733945,
+    "kcal": 0.30091745
+   },
+   {
+    "name": "white rice",
+    "grams": 5.87156,
+    "kcal": 7.633028
+   },
+   {
+    "name": "cherry tomatoes",
+    "grams": 1.150373,
+    "kcal": 0.20706714
+   },
+   {
+    "name": "eggs",
+    "grams": 1.651376,
+    "kcal": 2.56788968
+   },
+   {
+    "name": "chard",
+    "grams": 1.150373,
+    "kcal": 0.21857087
+   },
+   {
+    "name": "wheat berry",
+    "grams": 5.751863,
+    "kcal": 5.23419533
+   },
+   {
+    "name": "kale",
+    "grams": 2.905856,
+    "kcal": 1.42386944
+   },
+   {
+    "name": "celery",
+    "grams": 0.733945,
+    "kcal": 0.1174312
+   },
+   {
+    "name": "chive",
+    "grams": 0.218687,
+    "kcal": 0.0656061
+   },
+   {
+    "name": "garlic",
+    "grams": 0.091369,
+    "kcal": 0.13613981
+   }
+  ]
+ },
+ {
+  "photo": "photo08",
+  "dish_id": "dish_1560526490",
+  "kcal": 141.67276,
+  "mass": 170.0,
+  "fat": 8.34413,
+  "carbs": 16.85125,
+  "protein": 2.338025,
+  "ingredients": [
+   {
+    "name": "parsley",
+    "grams": 0.330097,
+    "kcal": 0.122465987
+   },
+   {
+    "name": "cucumbers",
+    "grams": 1.986928,
+    "kcal": 0.1986928
+   },
+   {
+    "name": "blueberries",
+    "grams": 6.601942,
+    "kcal": 3.776310824
+   },
+   {
+    "name": "mustard greens",
+    "grams": 2.48366,
+    "kcal": 0.6705882
+   },
+   {
+    "name": "almonds",
+    "grams": 1.320388,
+    "kcal": 7.633163028
+   },
+   {
+    "name": "olive oil",
+    "grams": 7.268482,
+    "kcal": 64.25338088
+   },
+   {
+    "name": "mustard",
+    "grams": 0.45428,
+    "kcal": 0.27847364
+   },
+   {
+    "name": "spinach (raw)",
+    "grams": 42.944351,
+    "kcal": 9.87720073
+   },
+   {
+    "name": "pineapple",
+    "grams": 56.0,
+    "kcal": 28.0
+   },
+   {
+    "name": "salt",
+    "grams": 0.22714,
+    "kcal": 0.0
+   },
+   {
+    "name": "carrot",
+    "grams": 2.640777,
+    "kcal": 1.08271857
+   },
+   {
+    "name": "tomatoes",
+    "grams": 1.24183,
+    "kcal": 0.4222222
+   },
+   {
+    "name": "garlic",
+    "grams": 0.186275,
+    "kcal": 0.27754975
+   },
+   {
+    "name": "berries",
+    "grams": 44.0,
+    "kcal": 25.08
+   },
+   {
+    "name": "vinegar",
+    "grams": 2.313853,
+    "kcal": 0.0
+   }
+  ]
+ },
+ {
+  "photo": "photo09",
+  "dish_id": "dish_1568305257",
+  "kcal": 837.147766,
+  "mass": 420.0,
+  "fat": 65.496887,
+  "carbs": 9.31325,
+  "protein": 52.072983,
+  "ingredients": [
+   {
+    "name": "turkey bacon",
+    "grams": 82.0,
+    "kcal": 311.354
+   },
+   {
+    "name": "salt",
+    "grams": 0.375758,
+    "kcal": 0.0
+   },
+   {
+    "name": "bell peppers",
+    "grams": 15.030304,
+    "kcal": 6.0121216
+   },
+   {
+    "name": "mustard",
+    "grams": 0.751515,
+    "kcal": 0.460678695
+   },
+   {
+    "name": "olive oil",
+    "grams": 12.024242,
+    "kcal": 106.29429928
+   },
+   {
+    "name": "cucumbers",
+    "grams": 15.030304,
+    "kcal": 1.5030304
+   },
+   {
+    "name": "vinegar",
+    "grams": 6.012121,
+    "kcal": 0.0
+   },
+   {
+    "name": "scrambled eggs",
+    "grams": 276.0,
+    "kcal": 408.48
+   },
+   {
+    "name": "garlic",
+    "grams": 0.751515,
+    "kcal": 1.11975735
+   },
+   {
+    "name": "radishes",
+    "grams": 12.024242,
+    "kcal": 1.92387872
+   }
+  ]
+ },
+ {
+  "photo": "photo10",
+  "dish_id": "dish_1560368570",
+  "kcal": 555.932739,
+  "mass": 452.0,
+  "fat": 39.187859,
+  "carbs": 27.133636,
+  "protein": 46.5131,
+  "ingredients": [
+   {
+    "name": "honeydew melons",
+    "grams": 137.0,
+    "kcal": 49.32
+   },
+   {
+    "name": "pepper",
+    "grams": 1.420849,
+    "kcal": 0.5683396
+   },
+   {
+    "name": "cherry tomatoes",
+    "grams": 3.552124,
+    "kcal": 0.63938232
+   },
+   {
+    "name": "lettuce",
+    "grams": 8.705882,
+    "kcal": 1.3058823
+   },
+   {
+    "name": "mixed greens",
+    "grams": 17.411764,
+    "kcal": 4.87529392
+   },
+   {
+    "name": "pork",
+    "grams": 106.563705,
+    "kcal": 253.6216179
+   },
+   {
+    "name": "mustard",
+    "grams": 0.544118,
+    "kcal": 0.333544334
+   },
+   {
+    "name": "olive oil",
+    "grams": 11.41893,
+    "kcal": 100.9433412
+   },
+   {
+    "name": "lemon juice",
+    "grams": 0.710425,
+    "kcal": 0.12077225
+   },
+   {
+    "name": "onions",
+    "grams": 4.645898,
+    "kcal": 1.8583592
+   },
+   {
+    "name": "carrot",
+    "grams": 6.964706,
+    "kcal": 2.85552946
+   },
+   {
+    "name": "broccoli",
+    "grams": 3.552124,
+    "kcal": 1.2432434
+   },
+   {
+    "name": "green onions",
+    "grams": 0.806262,
+    "kcal": 0.25800384
+   },
+   {
+    "name": "shallots",
+    "grams": 0.710425,
+    "kcal": 0.142085
+   },
+   {
+    "name": "arugula",
+    "grams": 26.117647,
+    "kcal": 6.52941175
+   },
+   {
+    "name": "vinegar",
+    "grams": 4.192778,
+    "kcal": 0.0
+   },
+   {
+    "name": "brown rice",
+    "grams": 14.208494,
+    "kcal": 15.77142834
+   },
+   {
+    "name": "fish",
+    "grams": 80.626221,
+    "kcal": 72.5635989
+   },
+   {
+    "name": "pumpkin seeds",
+    "grams": 3.482353,
+    "kcal": 15.53129438
+   },
+   {
+    "name": "basil",
+    "grams": 0.355212,
+    "kcal": 0.08525088
+   },
+   {
+    "name": "parsley",
+    "grams": 0.355212,
+    "kcal": 0.131783652
+   },
+   {
+    "name": "country rice",
+    "grams": 16.125244,
+    "kcal": 24.5168209776
+   },
+   {
+    "name": "salt",
+    "grams": 0.705642,
+    "kcal": 0.0
+   },
+   {
+    "name": "garlic",
+    "grams": 1.823981,
+    "kcal": 2.71773169
+   }
+  ]
+ },
+ {
+  "photo": "photo11",
+  "dish_id": "dish_1563898019",
+  "kcal": 343.977386,
+  "mass": 237.0,
+  "fat": 22.634478,
+  "carbs": 10.499256,
+  "protein": 24.180925,
+  "ingredients": [
+   {
+    "name": "bacon",
+    "grams": 10.0,
+    "kcal": 54.1
+   },
+   {
+    "name": "chia seeds",
+    "grams": 10.697945,
+    "kcal": 51.9920127
+   },
+   {
+    "name": "greek yogurt",
+    "grams": 42.64159,
+    "kcal": 25.1585381
+   },
+   {
+    "name": "scrambled eggs",
+    "grams": 128.0,
+    "kcal": 189.44
+   },
+   {
+    "name": "milk",
+    "grams": 45.660465,
+    "kcal": 23.28683715
+   }
+  ]
+ },
+ {
+  "photo": "photo12",
+  "dish_id": "dish_1564773847",
+  "kcal": 238.027573,
+  "mass": 161.0,
+  "fat": 15.737777,
+  "carbs": 5.8212,
+  "protein": 17.603327,
+  "ingredients": [
+   {
+    "name": "garlic",
+    "grams": 0.646154,
+    "kcal": 0.96276946
+   },
+   {
+    "name": "shallots",
+    "grams": 0.646154,
+    "kcal": 0.1292308
+   },
+   {
+    "name": "pepper",
+    "grams": 1.292308,
+    "kcal": 0.5169232
+   },
+   {
+    "name": "salmon",
+    "grams": 64.615387,
+    "kcal": 115.01538886
+   },
+   {
+    "name": "cherry tomatoes",
+    "grams": 59.23077,
+    "kcal": 10.6615386
+   },
+   {
+    "name": "olive oil",
+    "grams": 2.584615,
+    "kcal": 22.8479966
+   },
+   {
+    "name": "parsley",
+    "grams": 0.646154,
+    "kcal": 0.239723134
+   },
+   {
+    "name": "chive",
+    "grams": 0.161538,
+    "kcal": 0.0484614
+   },
+   {
+    "name": "lemon juice",
+    "grams": 0.646154,
+    "kcal": 0.10984618
+   },
+   {
+    "name": "pickles",
+    "grams": 0.646154,
+    "kcal": 0.07107694
+   },
+   {
+    "name": "mayonnaise",
+    "grams": 10.338462,
+    "kcal": 70.3015416
+   },
+   {
+    "name": "arugula",
+    "grams": 3.230769,
+    "kcal": 0.80769225
+   },
+   {
+    "name": "lentils",
+    "grams": 12.923077,
+    "kcal": 14.73230778
+   },
+   {
+    "name": "kale",
+    "grams": 3.230769,
+    "kcal": 1.58307681
+   },
+   {
+    "name": "salt",
+    "grams": 0.161538,
+    "kcal": 0.0
+   }
+  ]
+ },
+ {
+  "photo": "photo13",
+  "dish_id": "dish_1558375886",
+  "kcal": 1050.511108,
+  "mass": 277.0,
+  "fat": 84.153,
+  "carbs": 42.757,
+  "protein": 44.874004,
+  "ingredients": [
+   {
+    "name": "almonds",
+    "grams": 119.0,
+    "kcal": 687.939
+   },
+   {
+    "name": "sausage",
+    "grams": 92.0,
+    "kcal": 317.032
+   },
+   {
+    "name": "grapes",
+    "grams": 66.0,
+    "kcal": 45.54
+   }
+  ]
+ },
+ {
+  "photo": "photo14",
+  "dish_id": "dish_1558641320",
+  "kcal": 211.589996,
+  "mass": 336.0,
+  "fat": 3.092,
+  "carbs": 49.055996,
+  "protein": 4.52,
+  "ingredients": [
+   {
+    "name": "apple",
+    "grams": 154.0,
+    "kcal": 80.08
+   },
+   {
+    "name": "carrot",
+    "grams": 8.0,
+    "kcal": 3.28
+   },
+   {
+    "name": "corn on the cob",
+    "grams": 110.0,
+    "kcal": 116.71
+   },
+   {
+    "name": "cherry tomatoes",
+    "grams": 64.0,
+    "kcal": 11.52
+   }
+  ]
+ },
+ {
+  "photo": "photo15",
+  "dish_id": "dish_1562700568",
+  "kcal": 246.864426,
+  "mass": 318.0,
+  "fat": 21.832207,
+  "carbs": 16.653193,
+  "protein": 23.56325,
+  "ingredients": [
+   {
+    "name": "fish",
+    "grams": 97.297302,
+    "kcal": 87.5675718
+   },
+   {
+    "name": "pepper",
+    "grams": 1.945946,
+    "kcal": 0.7783784
+   },
+   {
+    "name": "arugula",
+    "grams": 2.918919,
+    "kcal": 0.72972975
+   },
+   {
+    "name": "lemon juice",
+    "grams": 1.185537,
+    "kcal": 0.20154129
+   },
+   {
+    "name": "parsley",
+    "grams": 0.539627,
+    "kcal": 0.200201617
+   },
+   {
+    "name": "snow peas",
+    "grams": 3.891892,
+    "kcal": 3.15243252
+   },
+   {
+    "name": "mixed greens",
+    "grams": 29.638412,
+    "kcal": 8.29875536
+   },
+   {
+    "name": "chive",
+    "grams": 3.891892,
+    "kcal": 1.1675676
+   },
+   {
+    "name": "salt",
+    "grams": 0.391435,
+    "kcal": 0.0
+   },
+   {
+    "name": "corn",
+    "grams": 4.864865,
+    "kcal": 4.6702704
+   },
+   {
+    "name": "cauliflower",
+    "grams": 124.0,
+    "kcal": 31.0
+   },
+   {
+    "name": "apple",
+    "grams": 5.927682,
+    "kcal": 3.08239464
+   },
+   {
+    "name": "millet",
+    "grams": 4.742146,
+    "kcal": 5.64315374
+   },
+   {
+    "name": "lentils",
+    "grams": 19.459459,
+    "kcal": 22.18378326
+   },
+   {
+    "name": "vinegar",
+    "grams": 1.185537,
+    "kcal": 0.0
+   },
+   {
+    "name": "olive oil",
+    "grams": 8.396931,
+    "kcal": 74.22887004
+   },
+   {
+    "name": "onions",
+    "grams": 2.371073,
+    "kcal": 0.9484292
+   },
+   {
+    "name": "artichokes",
+    "grams": 4.864865,
+    "kcal": 2.28648655
+   },
+   {
+    "name": "garlic",
+    "grams": 0.486486,
+    "kcal": 0.72486414
+   }
+  ]
+ },
+ {
+  "photo": "photo16",
+  "dish_id": "dish_1563221054",
+  "kcal": 298.877594,
+  "mass": 170.0,
+  "fat": 17.89109,
+  "carbs": 6.509885,
+  "protein": 26.901321,
+  "ingredients": [
+   {
+    "name": "chicken breast",
+    "grams": 10.677618,
+    "kcal": 17.639424936
+   },
+   {
+    "name": "cherry tomatoes",
+    "grams": 0.533881,
+    "kcal": 0.09609858
+   },
+   {
+    "name": "vinegar",
+    "grams": 2.375987,
+    "kcal": 0.0
+   },
+   {
+    "name": "white rice",
+    "grams": 11.238825,
+    "kcal": 14.6104725
+   },
+   {
+    "name": "pork",
+    "grams": 84.291183,
+    "kcal": 200.61301554
+   },
+   {
+    "name": "wheat berry",
+    "grams": 1.067762,
+    "kcal": 0.97166342
+   },
+   {
+    "name": "spinach (raw)",
+    "grams": 29.966782,
+    "kcal": 6.89235986
+   },
+   {
+    "name": "onions",
+    "grams": 8.685563,
+    "kcal": 3.4742252
+   },
+   {
+    "name": "zucchini",
+    "grams": 5.619412,
+    "kcal": 0.8429118
+   },
+   {
+    "name": "parsley",
+    "grams": 0.280971,
+    "kcal": 0.104240241
+   },
+   {
+    "name": "rosemary",
+    "grams": 0.561941,
+    "kcal": 0.73614271
+   },
+   {
+    "name": "olive oil",
+    "grams": 5.353957,
+    "kcal": 47.32897988
+   },
+   {
+    "name": "parmesan cheese",
+    "grams": 0.26694,
+    "kcal": 1.14971058
+   },
+   {
+    "name": "thyme",
+    "grams": 0.026694,
+    "kcal": 0.02696094
+   },
+   {
+    "name": "mustard",
+    "grams": 0.593997,
+    "kcal": 0.364120161
+   },
+   {
+    "name": "arugula",
+    "grams": 2.809706,
+    "kcal": 0.7024265
+   },
+   {
+    "name": "cranberries",
+    "grams": 2.375987,
+    "kcal": 1.09295402
+   },
+   {
+    "name": "garlic",
+    "grams": 0.668717,
+    "kcal": 0.99638833
+   },
+   {
+    "name": "salt",
+    "grams": 0.228082,
+    "kcal": 0.0
+   },
+   {
+    "name": "apple",
+    "grams": 2.375987,
+    "kcal": 1.23551324
+   }
+  ]
+ },
+ {
+  "photo": "photo17",
+  "dish_id": "dish_1564773976",
+  "kcal": 516.089478,
+  "mass": 463.0,
+  "fat": 22.14978,
+  "carbs": 26.4142,
+  "protein": 52.714333,
+  "ingredients": [
+   {
+    "name": "cherry tomatoes",
+    "grams": 59.23077,
+    "kcal": 10.6615386
+   },
+   {
+    "name": "chicken breast",
+    "grams": 106.0,
+    "kcal": 175.112
+   },
+   {
+    "name": "shallots",
+    "grams": 0.646154,
+    "kcal": 0.1292308
+   },
+   {
+    "name": "olive oil",
+    "grams": 2.584615,
+    "kcal": 22.8479966
+   },
+   {
+    "name": "mayonnaise",
+    "grams": 10.338462,
+    "kcal": 70.3015416
+   },
+   {
+    "name": "arugula",
+    "grams": 3.230769,
+    "kcal": 0.80769225
+   },
+   {
+    "name": "salmon",
+    "grams": 64.615387,
+    "kcal": 115.01538886
+   },
+   {
+    "name": "pepper",
+    "grams": 1.292308,
+    "kcal": 0.5169232
+   },
+   {
+    "name": "pickles",
+    "grams": 0.646154,
+    "kcal": 0.07107694
+   },
+   {
+    "name": "chive",
+    "grams": 0.161538,
+    "kcal": 0.0484614
+   },
+   {
+    "name": "olives",
+    "grams": 21.0,
+    "kcal": 24.15
+   },
+   {
+    "name": "salt",
+    "grams": 0.161538,
+    "kcal": 0.0
+   },
+   {
+    "name": "garlic",
+    "grams": 0.646154,
+    "kcal": 0.96276946
+   },
+   {
+    "name": "broccoli",
+    "grams": 58.0,
+    "kcal": 20.3
+   },
+   {
+    "name": "parsley",
+    "grams": 0.646154,
+    "kcal": 0.239723134
+   },
+   {
+    "name": "kale",
+    "grams": 3.230769,
+    "kcal": 1.58307681
+   },
+   {
+    "name": "lemon juice",
+    "grams": 0.646154,
+    "kcal": 0.10984618
+   },
+   {
+    "name": "lentils",
+    "grams": 12.923077,
+    "kcal": 14.73230778
+   },
+   {
+    "name": "pineapple",
+    "grams": 117.0,
+    "kcal": 58.5
+   }
+  ]
+ },
+ {
+  "photo": "photo18",
+  "dish_id": "dish_1561574456",
+  "kcal": 203.657364,
+  "mass": 217.0,
+  "fat": 9.303671,
+  "carbs": 23.013418,
+  "protein": 9.027951,
+  "ingredients": [
+   {
+    "name": "caesar salad",
+    "grams": 50.0,
+    "kcal": 22.0
+   },
+   {
+    "name": "walnuts",
+    "grams": 0.771665,
+    "kcal": 5.041287445
+   },
+   {
+    "name": "cheese pizza",
+    "grams": 45.0,
+    "kcal": 119.655
+   },
+   {
+    "name": "salt",
+    "grams": 0.144687,
+    "kcal": 0.0
+   },
+   {
+    "name": "mustard",
+    "grams": 0.241145,
+    "kcal": 0.147821885
+   },
+   {
+    "name": "vinegar",
+    "grams": 0.723436,
+    "kcal": 0.0
+   },
+   {
+    "name": "blueberries",
+    "grams": 1.543331,
+    "kcal": 0.882785332
+   },
+   {
+    "name": "arugula",
+    "grams": 21.606632,
+    "kcal": 5.401658
+   },
+   {
+    "name": "chard",
+    "grams": 3.858327,
+    "kcal": 0.73308213
+   },
+   {
+    "name": "olive oil",
+    "grams": 3.086662,
+    "kcal": 27.28609208
+   },
+   {
+    "name": "pepper",
+    "grams": 0.024115,
+    "kcal": 0.009646
+   },
+   {
+    "name": "cauliflower",
+    "grams": 90.0,
+    "kcal": 22.5
+   }
+  ]
+ },
+ {
+  "photo": "photo19",
+  "dish_id": "dish_1566850099",
+  "kcal": 113.057968,
+  "mass": 112.0,
+  "fat": 10.687347,
+  "carbs": 4.140735,
+  "protein": 1.525551,
+  "ingredients": [
+   {
+    "name": "onions",
+    "grams": 5.22449,
+    "kcal": 2.089796
+   },
+   {
+    "name": "cucumbers",
+    "grams": 13.061224,
+    "kcal": 1.3061224
+   },
+   {
+    "name": "olive oil",
+    "grams": 10.44898,
+    "kcal": 92.3689832
+   },
+   {
+    "name": "salt",
+    "grams": 0.653061,
+    "kcal": 0.0
+   },
+   {
+    "name": "mixed greens",
+    "grams": 39.183674,
+    "kcal": 10.97142872
+   },
+   {
+    "name": "lettuce",
+    "grams": 26.122448,
+    "kcal": 3.9183672
+   },
+   {
+    "name": "lime",
+    "grams": 1.306123,
+    "kcal": 0.3918369
+   },
+   {
+    "name": "cherry tomatoes",
+    "grams": 10.44898,
+    "kcal": 1.8808164
+   },
+   {
+    "name": "pepper",
+    "grams": 0.326531,
+    "kcal": 0.1306124
+   },
+   {
+    "name": "vinegar",
+    "grams": 5.22449,
+    "kcal": 0.0
+   }
+  ]
+ },
+ {
+  "photo": "photo20",
+  "dish_id": "dish_1563208459",
+  "kcal": 186.485947,
+  "mass": 161.0,
+  "fat": 8.039566,
+  "carbs": 22.543018,
+  "protein": 6.94117,
+  "ingredients": [
+   {
+    "name": "raspberries",
+    "grams": 57.0,
+    "kcal": 30.21
+   },
+   {
+    "name": "yam",
+    "grams": 30.660378,
+    "kcal": 38.049529098
+   },
+   {
+    "name": "sweet potato",
+    "grams": 30.660378,
+    "kcal": 23.30188728
+   },
+   {
+    "name": "olive oil",
+    "grams": 3.679245,
+    "kcal": 32.5245258
+   },
+   {
+    "name": "chicken apple sausage",
+    "grams": 39.0,
+    "kcal": 62.4
+   }
+  ]
+ }
+]
